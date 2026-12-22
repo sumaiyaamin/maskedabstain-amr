@@ -40,5 +40,5 @@ from google.colab import drive; drive.mount('/content/drive')
 !git clone https://github.com/sumaiyaamin/maskedabstain-amr.git /content/maskedabstain-amr   # private: use a token
 %cd /content/maskedabstain-amr
 !pip -q install -r requirements.txt
-!python scripts/01_download_amr_portal.py --release 2026-07 --inspect
+!python scripts/01_inspect_amr_portal.py --release 2026-07
 ```

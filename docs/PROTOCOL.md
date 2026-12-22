@@ -22,3 +22,13 @@ A null result for any hypothesis is reported.
 1. Is K. pneumoniae–meropenem in scope for the course, or E. coli only?
 2. Is a true independent cohort required, or is geographic holdout acceptable as "external"?
 3. Source of the 1.5% VME budget – confirm (the plan states it without a citation).
+
+---
+## v0.2 amendments (2026-12-22) - supersede conflicting text above
+- Pairs provisional (D-001); feasibility gate G-data must pass per pair after the inspect report is reviewed.
+- Abstention rules compared: probability threshold (strong baseline), distance threshold, combined; random abstention as reference. H2 is an open test, possibly negative (D-003, pending approval).
+- Error budget: provisional 1.5% plus grid 1.5/3/5/7.5/10%, judged on the upper 95% cluster-bootstrap bound; thresholds chosen on validation only (docs/ERROR_BUDGET.md).
+- Evaluation tracks, kept separate: (A) lineage-held-out grouped CV; (B) geographic holdout, a **proxy** only. For every split, compute and report nearest-neighbour genomic distance of test to train (distribution vs a random split) before interpreting results.
+- Lineage-distance strategy (to confirm with user): Mash distance on assemblies fetched by assembly_ID (access via portal/NCBI to be verified), with MLST as a coarse cross-check; AMR-gene Jaccard is NOT used as the lineage definition. Distance threshold for clusters fixed before inspecting labels.
+- Sanity check retained: lineage-label-only model near chance under lineage holdout.
+- No main training/evaluation until the user approves (D-005).

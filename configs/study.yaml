@@ -16,8 +16,10 @@ features:
   primary: "amrfinderplus_presence"   # gene/mutation presence-absence
   optional: ["kmer", "unitig"]
 abstention:
-  vme_budget: 0.015       # fixed in advance (from the plan; confirm its source before citing)
-  rules: ["probability_threshold", "distance_threshold"]
+  vme_budget: 0.015       # PROVISIONAL reference only (FDA 2009 AST-device lower-CL benchmark); see docs/ERROR_BUDGET.md
+  vme_budget_grid: [0.015, 0.03, 0.05, 0.075, 0.10]   # sensitivity analysis, declared before test evaluation
+  judge_on: upper_95_cluster_bootstrap
+  rules: ["probability_threshold", "distance_threshold", "combined"]   # probability rule is the strong baseline (Anojulu 2026)
   coverage_grid: [1.0, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5]
 uncertainty:
   cluster_bootstrap_reps: 1000

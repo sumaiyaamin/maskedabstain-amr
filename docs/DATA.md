@@ -30,3 +30,8 @@
   bloodstream collection, Gladstone et al., Lancet Microbe 2021, doi:10.1016/S2666-5247(21)00031-8). Whether its AST data and
   accessions are public and usable is UNVERIFIED.
 - Until an independent cohort is confirmed, "external population" = **held-out country/region within the portal**.
+
+## Update 2026-12-22
+- Inspection uses `phenotype.parquet` with DISTINCT BioSample_ID (the merged view has one row per gene hit x phenotype).
+- Country holdout = provisional geographic proxy only (D-002). Overlap with BV-BRC/NCBI sources used by published studies (e.g. Neupane 2026, PredKlebAMR) must be checked before calling any set external.
+- Counts for both pairs are UNKNOWN until the user runs the inspect script; nothing has been downloaded.

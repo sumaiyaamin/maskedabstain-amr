@@ -10,3 +10,6 @@ before the gap is asserted (all to be re-verified; none yet read in full by us):
 - a three-state (S / R / refer) report in *P. aeruginosa* (Scheper et al., medRxiv)
 - hierarchical conformal prediction for new groups (Lee, Barber, Willett, arXiv:2306.06342)
 Action: read these three in full and log how MaskedAbstain-AMR differs (species/drug, distance-aware rule, VME budget, lineage-held-out scoring).
+
+## Update 2026-12-22
+Anojulu & Puttagunta (partial read) already score distance- vs confidence-based abstention on VME under lineage holdout in TB, so the review's "none reports..." sentence must not be used. Details and the comparison table: docs/LITERATURE_VERIFICATION.md.
