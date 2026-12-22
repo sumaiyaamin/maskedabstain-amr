@@ -1,0 +1,25 @@
+# Pre-specified study settings. Change only with a dated note in docs/DECISIONS.md.
+seed: 20261222
+release: null            # AMR Portal release folder, e.g. "2026-07"; record the exact one used
+pairs:
+  - {species: "Escherichia coli",      antibiotic: "ciprofloxacin"}
+  - {species: "Klebsiella pneumoniae", antibiotic: "meropenem"}
+phenotype:
+  standard: "CLSI"       # label source; EUCAST/ECOFF rows reported separately, never mixed silently
+  drop_intermediate: true
+  positive_class: "resistant"   # VME = predicted S, truly R
+splits:
+  lineage_k: 5            # grouped k-fold by lineage cluster
+  geography_holdout: true # hold out a whole country/region as the external population
+  lineage_distance_threshold: null   # chosen from the distance distribution BEFORE looking at labels
+features:
+  primary: "amrfinderplus_presence"   # gene/mutation presence-absence
+  optional: ["kmer", "unitig"]
+abstention:
+  vme_budget: 0.015       # fixed in advance (from the plan; confirm its source before citing)
+  rules: ["probability_threshold", "distance_threshold"]
+  coverage_grid: [1.0, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5]
+uncertainty:
+  cluster_bootstrap_reps: 1000
+sanity_checks:
+  lineage_label_only_model: true    # should be ~chance under lineage holdout; if not, the split leaked

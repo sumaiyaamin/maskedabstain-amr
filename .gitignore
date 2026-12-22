@@ -1,0 +1,16 @@
+# data and large artefacts stay out of git (they live on Drive / are re-downloaded by scripts)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+*.parquet
+*.msh
+*.fna
+*.fna.gz
+*.gz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+*.log

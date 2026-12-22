@@ -1,0 +1,10 @@
+numpy
+pandas
+pyarrow
+duckdb
+scikit-learn
+xgboost
+scipy
+matplotlib
+pyyaml
+tqdm
