@@ -1,18 +1,27 @@
 # MaskedAbstain-AMR
 
-Distance-aware **selective prediction** (abstention) for genome-based antibiotic-resistance calls, scored on a
-**coverage vs very-major-error (VME)** curve under **lineage-held-out** and **geography-held-out** evaluation.
+**Selective prediction (abstention)** for genome-based antibiotic-resistance calls, comparing confidence-based, genomic-distance-based and
+combined abstention rules on a **coverage vs very-major-error (VME)** curve under **lineage-aware** evaluation, with geographic holdout
+kept as a separate, proxy analysis. This is not claimed to be the first AMR predictor with abstention (decision D-007).
 
 Status: **planning stage. No experiment has been run. No result exists yet.**
 
-## Question
-When a model predicts resistance from an isolate's genome, can it decline to answer ("send to culture") on isolates far
-from its training population so that the calls it does make stay inside a VME budget fixed in advance?
+## Research question (D-007)
+Does genomic distance provide additional value beyond prediction confidence in reducing very major errors (VME) under lineage-aware
+evaluation, and does combining both signals improve the coverage-VME trade-off?
 
-## Pairs (initial)
-- *Escherichia coli* – ciprofloxacin
-- *Klebsiella pneumoniae* – meropenem
-(Second pair is conditional on the feasibility gate in `docs/PROTOCOL.md`.)
+The comparison is non-directional: confidence-based abstention is the strong baseline, and no claim is made in advance that
+distance-based abstention will outperform it. The VME budget is provisional (`docs/ERROR_BUDGET.md`).
+
+## Pairs (provisional, D-001)
+- *Escherichia coli* – ciprofloxacin (primary)
+- *Klebsiella pneumoniae* – meropenem (secondary)
+Neither is locked. Each must pass the feasibility gate in `docs/PROTOCOL.md` after the dataset inspection has been reviewed.
+
+## Prospective feasibility criteria (D-008; provisional research-planning thresholds)
+Per pair: at least 500 usable unique isolates; at least 200 resistant; at least 200 susceptible; at least 10 distinct genomic lineages/clusters.
+These are research-planning thresholds, **not** universal clinical requirements and **not** analysis filters. "Usable" is defined in D-014
+(phenotype-usable and assembly-listed counts are reported separately; an assembly accession is not proof of retrieval, QC or a validated AST-genome link; CLSI and EUCAST are never pooled). The target phenotype label is still open (D-010).
 
 ## Layout
 | Path | Purpose |
@@ -22,6 +31,9 @@ from its training population so that the calls it does make stay inside a VME bu
 | `docs/DATA.md` | datasets, access, schema, known risks |
 | `docs/DECISIONS.md` | dated log of every change to the plan |
 | `docs/LIT_NOTES.md` | what the literature review does and does not establish |
+| `docs/LITERATURE_VERIFICATION.md` | closest-paper comparison and what is/is not verified |
+| `docs/ERROR_BUDGET.md` | VME budget evidence and sensitivity plan |
+| `docs/DATA_INSPECTION_LOG.md` | manual vs script inspection results, test status, field provenance |
 | `scripts/` | numbered, re-runnable pipeline steps |
 | `src/maskedabstain/` | library code (metrics, splits, models, abstention) |
 | `notebooks/` | thin Colab drivers that call `scripts/` and `src/` |
@@ -39,6 +51,8 @@ from its training population so that the calls it does make stay inside a VME bu
 from google.colab import drive; drive.mount('/content/drive')
 !git clone https://github.com/sumaiyaamin/maskedabstain-amr.git /content/maskedabstain-amr   # private: use a token
 %cd /content/maskedabstain-amr
-!pip -q install -r requirements.txt
-!python scripts/01_inspect_amr_portal.py --release 2026-07
+!pip -q install -r requirements.txt pytest
+!pytest -q tests/test_download_helpers.py tests/test_inspect_smoke.py        # helper + synthetic tests first
+!python scripts/01_inspect_amr_portal.py --release 2026-07 --parquet /path/to/phenotype.parquet   # or --download
 ```
+Test status is tracked in `docs/DATA_INSPECTION_LOG.md`; the inspection script is not described as tested until it has run on the real file.
