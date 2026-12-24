@@ -1,6 +1,6 @@
-# Pair-feasibility and data-quality report (D-005 Step 3) - DRAFT FOR REVIEW
+# Pair-feasibility and data-quality report (D-005 Step 3)
 
-**Status.** Draft for the user's review. **No pair is locked, accepted or excluded, and this report makes no final feasibility decision.** Lineage feasibility is **not evaluated** (no genomic evidence yet). The target label (D-010), the conflicting-BioSample rule and the assembly-retrievability verification method remain **open**; section 9 gives evidence and recommendations only, nothing is implemented. Scope is inspection only: no training, study-data filtering, deduplication or label selection. `configs/study.yaml` is unchanged.
+**Status.** Reviewed and approved for merge by the user on 2026-12-25 as a **descriptive feasibility assessment, not a final pair-selection decision**. **No pair is locked, accepted or excluded, and this report makes no final feasibility decision.** Lineage feasibility is **not evaluated** (no genomic evidence yet). The target label (D-010), the conflicting-BioSample rule and the assembly-retrievability verification method remain **open**; section 9 gives evidence and recommendations only, nothing is implemented. Scope is inspection only: no training, study-data filtering, deduplication or label selection. `configs/study.yaml` is unchanged.
 
 ## 0. Provenance of every number here
 - Data: EMBL-EBI AMR Portal release 2026-07, `phenotype.parquet` (1,714,486 rows, 34 columns, sha256 `ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62`, 8,666,443 bytes).
