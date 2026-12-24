@@ -30,10 +30,10 @@ No output from the real EBI file has been produced by this repository's script. 
 | Kind | What | Status |
 |---|---|---|
 | Helper tests | `tests/test_download_helpers.py`: HEAD ok, HEAD refused (405) with Range fallback, no Content-Length, resume, truncated stream, `is_parquet`, four incorrect-Content-Range cases (wrong start/total/length, missing header) and a validator unit test (11 tests, local HTTP server, authoring sandbox) | **passed** (12 passed together with the metrics test); with the range validation disabled, 5 of them fail. Says nothing about the EBI server |
-| Synthetic-data test | `tests/test_inspect_smoke.py` (hand-made parquet incl. an assembly-on-another-row case, a case/whitespace spelling case, a value+NULL label case and a CLSI+NULL standard case; expected counts re-derived by hand in plain Python) | written, **not run** (needs duckdb). Must pass in Colab |
+| Synthetic-data test | `tests/test_inspect_smoke.py` (hand-made parquet incl. an assembly-on-another-row case, a case/whitespace spelling case, a value+NULL label case, a CLSI+NULL standard case, an empty-string assembly and near-miss species/antibiotic rows) | **passed** in the user's Colab on commit 27088b3: `12 passed in 11.76s` (11 helper tests + this test, no skips), user-reported |
 | EBI server behaviour | HEAD support, Accept-Ranges, Content-Length | **unverified** (host blocked in the sandbox; user saw HTTP 206 for a Range request) |
-| Real inspection | script SQL on the downloaded EBI `phenotype.parquet` | **not run** |
-The SQL in the script has therefore never been executed anywhere (the SQL was also rewritten after D-014 corrections, so any earlier hand-check no longer applies). Syntax or column-name errors are possible.
+| Real inspection | script on the downloaded EBI `phenotype.parquet` (2026-07) | **ran to completion** (user-run, output supplied). First run exposed the pair-filter defect (D-019); rerun with the exact filter on commit 27088b3 matched expectations |
+History: the SQL first ran on the real file on 2026-12-24 (commit aff7a6e), which exposed D-019; the corrected script (27088b3) then passed the synthetic test and re-ran on the real file. The EBI server's HEAD/Range behaviour was not tested by these runs (the file was already cached locally; `download` was null). Syntax or column-name errors are possible.
 
 ## C. Field semantics and provenance (checked against official EMBL-EBI pages, 2026-12-22)
 Verified from https://www.ebi.ac.uk/amr/developers/ (schema) and https://www.ebi.ac.uk/amr/about/ :
@@ -67,3 +67,27 @@ Run with commit aff7a6e, release 2026-07, local parquet: 8,666,443 bytes, sha256
 Derived by arithmetic only (not a rerun): the union is 8,063 BioSamples, so 8,057 + 57 - 8,063 = 51 BioSamples have both names and 6 BioSamples have only the vaborbactam name. Under the exact filter the pair has 8,073 rows and 8,057 BioSamples. Any other BioSample-level K. pneumoniae count can move by at most 57 (one BioSample per removed row); the assembly-listed counts, label counts, conflicts and every usability row need the rerun. The printed K. pneumoniae tables are **superseded and must not be used**.
 
 E. coli-ciprofloxacin: the only antibiotic variant was `ciprofloxacin` (20,279 rows, 20,232 BioSamples), so the E. coli tables are unaffected by this defect and match the earlier manual counts (rows, BioSamples, 12,803 assemblies, 7,438 rows without assembly). The `Campylobacter coli` / `Streptococcus pneumoniae` lines are diagnostic substring matches only.
+
+## E. Corrected K. pneumoniae-meropenem counts (exact pair filter, release 2026-07; user-run rerun on commit 27088b3, not reproduced by me)
+Pair filter reconciliation (both pairs): K. pneumoniae exact species + exact antibiotic (used) 8,073 rows / 8,057 BioSamples; exact species + antibiotic LIKE (diagnostic only) 8,130 / 8,063 (reproduces the old contaminated counts); species LIKE epithet + exact antibiotic (diagnostic only) 10,416 / 10,400. E. coli: used 20,279 / 20,232; exact species + LIKE antibiotic 20,279 / 20,232; species LIKE epithet + exact antibiotic 22,144 / 22,070. `meropenem-vaborbactam` is flagged `in_pair_filter = False` and printed as excluded. E. coli sections other than the three filter diagnostics are identical to the previous run (order-insensitive comparison).
+
+| K. pneumoniae-meropenem | Old filter (superseded) | Exact filter |
+|---|---|---|
+| rows / BioSamples | 8,130 / 8,063 | 8,073 / 8,057 |
+| distinct assembly accessions listed (`n_assemblies`) | 6,904 | 6,898 |
+| rows without assembly | 1,191 | 1,159 |
+| `resistance_phenotype` rows: susceptible / resistant / intermediate / NULL / susceptible-dose dependent | 3,091 / 1,842 / 175 / 3,021 / 1 | 3,050 / 1,826 / 175 / 3,021 / 1 |
+| BioSamples (susceptible / resistant) | 3,076 / 1,821 | 3,048 / 1,821 |
+| BioSamples with a resistant or susceptible row; with multiple rows; with both resistant and susceptible | 4,876; 56; 21 | 4,869; 6; 0 |
+| BioSamples with multiple rows (all pair rows) | 65 | 14 |
+| BioSamples with multiple non-missing normalized resistance_phenotype values | 23 | 1 |
+The label rows removed (41 susceptible + 16 resistant) add up to the 57 `meropenem-vaborbactam` rows. **The 21 resistant-and-susceptible conflicts in the first run were an artifact of mixing meropenem and meropenem-vaborbactam rows.**
+
+Corrected `usability_summary` (assembly-listed = upper bound, not verified genomic usability; lineage criterion not evaluated; target label still open):
+| View | interpretable | conflicting | non-binary consistent | binary-eligible (R / S) | assembly-listed binary (R / S) |
+|---|---|---|---|---|---|
+| A resistance_phenotype, CLSI rows | 2,671 | 0 | 63 | 2,608 (870 / 1,738) | 2,231 (709 / 1,522) |
+| B resistance_phenotype, EUCAST rows | 1,348 | 1 | 99 | 1,248 (419 / 829) | 1,069 (330 / 739) |
+| C Updated_phenotype_CLSI | 6,253 | 1 | 242 | 6,010 (2,665 / 3,345) | 5,304 (2,107 / 3,197) |
+| D Updated_phenotype_EUCAST | 6,254 | 4 | 513 | 5,737 (2,150 / 3,587) | 5,041 (1,619 / 3,422) |
+The D-008 count flags are True in all four views on these assembly-listed counts. That is not a feasibility decision (lineages not evaluated, label field open, assembly listing unverified). These are descriptive counts only: no label was selected, no deduplication or filtering of study data was done.
