@@ -35,7 +35,8 @@ USABILITY (D-014). unit = distinct BioSample_ID; a row is NOT assumed to be one 
 Outputs in --out (default results/tables): inspect_<release>_<pair>_<section>.csv, inspect_<release>_summary.json, _schema.json, _manifest.json
 Sections per pair: species_variants, antibiotic_name_variants, pair_filter_reconciliation, raw_value_inventory, totals, label_by_standard, label_overall, label_fields_crosstab,
   label_disagreement, missingness, lab_method, by_year, by_country, by_publication_top, duplicate_biosamples, label_conflicts,
-  usability_views, usability_original_strings, usability_summary, raw_assembly_label_counts_by_standard, countries_with_any_class_rows,
+  usability_views, usability_original_strings, usability_summary, usability_by_country, assembly_accession_prefixes, assembly_sharing_{summary,distribution,examples},
+  raw_assembly_label_counts_by_standard, countries_with_any_class_rows,
   disagreement_by_standard_method_{CLSI,EUCAST}, disagreement_by_year_{CLSI,EUCAST}, disagreement_by_measurement_{CLSI,EUCAST}.
 Columns named n_biosamples_any_resistant_row / n_biosamples_any_susceptible_row count BioSamples having at least one such row; a conflicting
 BioSample is counted in BOTH, so these are not mutually exclusive and are NOT usable-isolate counts. usability_summary is the authoritative descriptive count.
@@ -330,6 +331,40 @@ def main():
         usum["D008_n_ge_500"] = usum.assembly_listed_binary_eligible >= 500; usum["D008_R_ge_200"] = usum.assembly_listed_resistant >= 200
         usum["D008_S_ge_200"] = usum.assembly_listed_susceptible >= 200; usum["D008_lineages_ge_10"] = "not_evaluable_here"; usum["D008_flag_basis"] = "assembly_listed_upper_bound_not_verified"
         save("usability_summary", usum)
+
+        # ---- DIAGNOSTIC ONLY (no filtering, no label choice): per-view country class table. The four views stay in separate rows (pheno_view); never pooled.
+        # Country is taken per BioSample (min of the exact stored string, '<NULL>' if missing); n_country_values_gt1 counts BioSamples whose rows disagree.
+        geo = f"""geo AS (SELECT BioSample_ID, min({ORIG('country')}) AS country_original, count(DISTINCT {ORIG('country')}) AS n_cv FROM {T} WHERE {W} GROUP BY 1)"""
+        isR, isS = "(p.status = 'consistent' AND p.value_normalized = 'resistant')", "(p.status = 'consistent' AND p.value_normalized = 'susceptible')"
+        csels = [f"""SELECT '{vn}' AS pheno_view, g.country_original, count(*) AS n_interpretable_biosamples,
+                sum(CASE WHEN p.status = 'conflicting' THEN 1 ELSE 0 END) AS n_conflicting,
+                sum(CASE WHEN p.status = 'consistent' AND p.value_normalized NOT IN ('resistant','susceptible') THEN 1 ELSE 0 END) AS n_nonbinary_consistent,
+                sum(CASE WHEN {isR} THEN 1 ELSE 0 END) AS n_resistant, sum(CASE WHEN {isS} THEN 1 ELSE 0 END) AS n_susceptible,
+                sum(CASE WHEN {isR} AND a.has_asm THEN 1 ELSE 0 END) AS assembly_listed_resistant,
+                sum(CASE WHEN {isS} AND a.has_asm THEN 1 ELSE 0 END) AS assembly_listed_susceptible,
+                sum(CASE WHEN g.n_cv > 1 THEN 1 ELSE 0 END) AS n_country_values_gt1
+                FROM ph{k} p JOIN asm a ON p.BioSample_ID = a.BioSample_ID JOIN geo g ON p.BioSample_ID = g.BioSample_ID GROUP BY 1,2"""
+                for k, (vn, _, _) in enumerate(VIEWS)]
+        save("usability_by_country", Q("WITH " + ",\n".join(ctes + [geo]) + "\n" + " UNION ALL ".join(csels)).sort_values(
+            ["pheno_view", "n_interpretable_biosamples", "country_original"], ascending=[True, False, True]))
+
+        # ---- DIAGNOSTIC ONLY: assembly accession prefixes and accessions shared across BioSamples (pair rows only; other antibiotics not checked).
+        # Key = trim(assembly_ID); prefix = text before the first digit ('GCA_', 'GCF_', 'ERZ', ...). The NCBI-format flag is a regex check, not a check that the accession exists.
+        AK = "trim(assembly_ID)"
+        save("assembly_accession_prefixes", Q(f"""SELECT regexp_extract({AK}, '^[^0-9]*', 0) AS accession_prefix, count(*) AS n_rows,
+            count(DISTINCT BioSample_ID) AS n_biosamples, count(DISTINCT assembly_ID) AS n_distinct_accessions_raw, count(DISTINCT {AK}) AS n_distinct_accessions_trimmed,
+            sum(CASE WHEN regexp_matches({AK}, '^GC[AF]_[0-9]{{9}}\\.[0-9]+$') THEN 1 ELSE 0 END) AS n_rows_matching_ncbi_assembly_format,
+            sum(CASE WHEN assembly_ID <> {AK} THEN 1 ELSE 0 END) AS n_rows_with_surrounding_whitespace, min({AK}) AS example_accession
+            FROM {T} WHERE {W} AND {HASA} GROUP BY 1 ORDER BY 2 DESC"""))
+        acc = f"""acc AS (SELECT {AK} AS accession, count(DISTINCT BioSample_ID) AS n_biosamples, count(*) AS n_rows,
+                  count(DISTINCT CASE WHEN {NORM(R_)} NOT IN ('(NULL)','(empty)') THEN {NORM(R_)} END) AS n_distinct_nonmissing_resistance_phenotype,
+                  min(BioSample_ID) AS biosample_min, max(BioSample_ID) AS biosample_max
+                  FROM {T} WHERE {W} AND {HASA} GROUP BY 1)"""
+        save("assembly_sharing_summary", Q(f"""WITH {acc} SELECT count(*) AS n_accessions, sum(CASE WHEN n_biosamples > 1 THEN 1 ELSE 0 END) AS n_accessions_shared_by_multiple_biosamples,
+            coalesce(sum(CASE WHEN n_biosamples > 1 THEN n_biosamples END), 0) AS n_biosamples_on_shared_accessions, max(n_biosamples) AS max_biosamples_per_accession FROM acc"""))
+        save("assembly_sharing_distribution", Q(f"""WITH {acc} SELECT n_biosamples AS n_biosamples_per_accession, count(*) AS n_accessions FROM acc GROUP BY 1 ORDER BY 1"""))
+        save("assembly_sharing_examples", Q(f"""WITH {acc} SELECT accession, n_biosamples, n_rows, n_distinct_nonmissing_resistance_phenotype, biosample_min, biosample_max
+            FROM acc WHERE n_biosamples > 1 ORDER BY n_biosamples DESC, accession LIMIT 100"""))
 
         # ---- disagreement diagnostics (descriptive; no hypothesis assumed). Compared on normalized values, originals shown.
         for tg, fld in [("CLSI", CL_), ("EUCAST", EU_)]:

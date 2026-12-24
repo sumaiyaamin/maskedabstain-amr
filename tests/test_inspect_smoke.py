@@ -36,13 +36,18 @@ def build(path):
     add("K5", "GCA_k5", 2018, "India", "meropenem-vaborbactam", "CLSI", "resistant", sp="Klebsiella pneumoniae")     # vaborbactam-only BioSample
     add("P1", "GCA_p1", 2018, "India", "meropenem", "CLSI", "resistant", sp="Streptococcus pneumoniae")             # '%pneumoniae%' species
     add("C1", "GCA_c1", 2018, "India", "ciprofloxacin", "CLSI", "resistant", sp="Campylobacter coli")                # '%coli%' species
+    # third pair, only for the accession / sharing diagnostics (Staphylococcus aureus - cefoxitin); the E. coli and K. pneumoniae expectations above are unaffected
+    for b, asm, ph in [("X1", "GCA_000000001.1", "resistant"), ("X2", "GCA_000000001.1", "susceptible"), ("X3", " GCF_000000002.1 ", "resistant"),
+                       ("X4", "ERZ0001", "resistant"), ("X5", "GCA_000000003.1", "resistant"), ("X6", "GCA_000000003.1", "resistant"),
+                       ("X7", "GCA_000000003.1", "resistant"), ("X8", None, "susceptible")]:
+        add(b, asm, 2018, "Kenya", "cefoxitin", "CLSI", ph, sp="Staphylococcus aureus")
     con.executemany("INSERT INTO t VALUES (" + ",".join(["?"] * 25) + ")", rows)
     con.execute(f"COPY t TO '{path}' (FORMAT PARQUET)")
 
 def test_script(tmp_path):
     pq = tmp_path / "phenotype.parquet"; build(pq)
     cfg = tmp_path / "c.yaml"
-    cfg.write_text("pairs:\n  - {species: 'Escherichia coli', antibiotic: 'ciprofloxacin'}\n  - {species: 'Klebsiella pneumoniae', antibiotic: 'meropenem'}\n")
+    cfg.write_text("pairs:\n  - {species: 'Escherichia coli', antibiotic: 'ciprofloxacin'}\n  - {species: 'Klebsiella pneumoniae', antibiotic: 'meropenem'}\n  - {species: 'Staphylococcus aureus', antibiotic: 'cefoxitin'}\n")
     out = tmp_path / "out"
     r = subprocess.run([sys.executable, str(ROOT / "scripts/01_inspect_amr_portal.py"), "--release", "synthetic", "--parquet", str(pq),
                         "--config", str(cfg), "--out", str(out), "--min_per_class", "1"], capture_output=True, text=True, cwd=ROOT)
@@ -96,3 +101,40 @@ def test_script(tmp_path):
         assert (out / f"inspect_synthetic_Escherichia_coli__ciprofloxacin_{name}.csv").exists()
     for name in ["totals", "label_disagreement", "missingness", "duplicate_biosamples", "usability_summary"]:
         assert (out / f"inspect_synthetic_Escherichia_coli__ciprofloxacin_{name}.csv").exists()
+
+    # ---- diagnostics: per-view country table, accession prefixes, shared accessions (hand-derived from the synthetic rows above)
+    import pandas as pd
+    ec = pd.read_csv(out / "inspect_synthetic_Escherichia_coli__ciprofloxacin_usability_by_country.csv").set_index(["pheno_view", "country_original"])
+    cols = ["n_interpretable_biosamples", "n_conflicting", "n_nonbinary_consistent", "n_resistant", "n_susceptible", "assembly_listed_resistant", "assembly_listed_susceptible"]
+    exp = {("A_resistance_phenotype_CLSI_rows", "Norway"): (10, 1, 0, 5, 4, 5, 4), ("A_resistance_phenotype_CLSI_rows", "UK"): (2, 0, 0, 2, 0, 2, 0),
+           ("B_resistance_phenotype_EUCAST_rows", "UK"): (1, 0, 0, 0, 1, 0, 0), ("C_Updated_phenotype_CLSI", "Norway"): (10, 0, 0, 10, 0, 10, 0),
+           ("D_Updated_phenotype_EUCAST", "UK"): (2, 0, 0, 1, 1, 1, 0)}
+    assert set(ec.index) == set(exp)                                                              # no other (view, country) rows; views never pooled
+    for k, v in exp.items():
+        assert tuple(int(x) for x in ec.loc[k, cols]) == v, k
+    assert (ec.n_country_values_gt1 == 0).all()
+    for pair in ["Escherichia_coli__ciprofloxacin", "Klebsiella_pneumoniae__meropenem", "Staphylococcus_aureus__cefoxitin"]:    # country table must reconcile with usability_summary
+        cc = pd.read_csv(out / f"inspect_synthetic_{pair}_usability_by_country.csv").groupby("pheno_view")[cols].sum()
+        us = pd.read_csv(out / f"inspect_synthetic_{pair}_usability_summary.csv").set_index("pheno_view")
+        for vw in cc.index:
+            assert cc.loc[vw, "n_resistant"] == us.loc[vw, "phenotype_resistant"] and cc.loc[vw, "n_susceptible"] == us.loc[vw, "phenotype_susceptible"]
+            assert cc.loc[vw, "assembly_listed_resistant"] == us.loc[vw, "assembly_listed_resistant"]
+            assert cc.loc[vw, "n_conflicting"] == us.loc[vw, "phenotype_conflicting_biosamples"]
+    kc = pd.read_csv(out / (kp + "usability_by_country.csv")).set_index(["pheno_view", "country_original"])
+    assert tuple(int(x) for x in kc.loc[("A_resistance_phenotype_CLSI_rows", "India"), cols]) == (3, 0, 0, 1, 2, 1, 1)      # K3 has an empty-string assembly
+    sp = "inspect_synthetic_Staphylococcus_aureus__cefoxitin_"
+    pf = pd.read_csv(out / (sp + "assembly_accession_prefixes.csv")).set_index("accession_prefix")
+    assert set(pf.index) == {"GCA_", "GCF_", "ERZ"}
+    assert tuple(int(x) for x in pf.loc["GCA_", ["n_rows", "n_biosamples", "n_distinct_accessions_trimmed", "n_rows_matching_ncbi_assembly_format", "n_rows_with_surrounding_whitespace"]]) == (5, 5, 2, 5, 0)
+    assert tuple(int(x) for x in pf.loc["GCF_", ["n_rows", "n_distinct_accessions_raw", "n_rows_matching_ncbi_assembly_format", "n_rows_with_surrounding_whitespace"]]) == (1, 1, 1, 1)
+    assert tuple(int(x) for x in pf.loc["ERZ", ["n_rows", "n_rows_matching_ncbi_assembly_format"]]) == (1, 0)
+    sh = pd.read_csv(out / (sp + "assembly_sharing_summary.csv")).iloc[0]
+    assert (sh.n_accessions, sh.n_accessions_shared_by_multiple_biosamples, sh.n_biosamples_on_shared_accessions, sh.max_biosamples_per_accession) == (4, 2, 5, 3)
+    dist = pd.read_csv(out / (sp + "assembly_sharing_distribution.csv")).set_index("n_biosamples_per_accession").n_accessions.to_dict()
+    assert dist == {1: 2, 2: 1, 3: 1}
+    ex = pd.read_csv(out / (sp + "assembly_sharing_examples.csv"))
+    assert list(ex.accession) == ["GCA_000000003.1", "GCA_000000001.1"] and list(ex.n_distinct_nonmissing_resistance_phenotype) == [1, 2]
+    # E. coli: 15 rows list an assembly, 13 distinct accessions, none shared across BioSamples
+    ep = pd.read_csv(out / "inspect_synthetic_Escherichia_coli__ciprofloxacin_assembly_accession_prefixes.csv").iloc[0]
+    assert (ep.n_rows, ep.n_distinct_accessions_trimmed, ep.n_biosamples, ep.n_rows_matching_ncbi_assembly_format) == (15, 13, 13, 0)
+    assert pd.read_csv(out / "inspect_synthetic_Escherichia_coli__ciprofloxacin_assembly_sharing_summary.csv").iloc[0].n_accessions_shared_by_multiple_biosamples == 0
