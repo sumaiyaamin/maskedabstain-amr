@@ -4,8 +4,9 @@ Describes the AMR Portal `phenotype.parquet` for each pair in configs/study.yaml
 PAIR FILTER: exact (trimmed, case-insensitive) match on `species` and `antibiotic_name`; substring matches appear only in the *_variants diagnostics.
 DuckDB never reads over HTTP here; the only network step is the optional `--download` (requests, streaming, resumable).
 
-STATUS: the SQL below has NEVER been executed (duckdb/pyarrow unavailable in the authoring sandbox). Helper tests for the download
-code exist and pass; the synthetic-data test (tests/test_inspect_smoke.py) is written but not yet run; no real-data run yet.
+STATUS: this docstring does not track what has been executed; see docs/DATA_INSPECTION_LOG.md (sections B, D, F) for that. Last recorded
+(user-reported, run in Colab on commit 27088b3): the download-helper tests and the synthetic-data test (tests/test_inspect_smoke.py) passed (12 passed),
+and the real inspection of release 2026-07 ran to completion. Sections added later are marked as not yet run in the log until the user runs them.
 
 Usage (Colab):
   pip -q install duckdb pyyaml pandas pyarrow requests pytest
