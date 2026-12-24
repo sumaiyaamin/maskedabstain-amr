@@ -41,6 +41,14 @@ def build(path):
                        ("X4", "ERZ0001", "resistant"), ("X5", "GCA_000000003.1", "resistant"), ("X6", "GCA_000000003.1", "resistant"),
                        ("X7", "GCA_000000003.1", "resistant"), ("X8", None, "susceptible")]:
         add(b, asm, 2018, "Kenya", "cefoxitin", "CLSI", ph, sp="Staphylococcus aureus")
+    # country-assignment, non-binary and conflicting cases (no assembly, so the accession expectations further down are unaffected)
+    sa = dict(sp="Staphylococcus aureus")
+    add("Y1", None, 2018, None, "cefoxitin", "CLSI", "resistant", **sa)                                              # missing country -> '<NULL>'
+    add("Y2", None, 2018, "Kenya", "cefoxitin", "CLSI", "susceptible", **sa); add("Y2", None, 2018, None, "cefoxitin", "CLSI", "susceptible", **sa)    # missing + value -> '<MULTIPLE>'
+    add("Y3", None, 2018, "Kenya", "cefoxitin", "CLSI", "susceptible", **sa); add("Y3", None, 2018, "Uganda", "cefoxitin", "CLSI", "susceptible", **sa)  # two values -> '<MULTIPLE>'
+    add("Y4", None, 2018, "", "cefoxitin", "CLSI", "resistant", **sa)                                                # empty string stays ''
+    add("Y5", None, 2018, "Kenya", "cefoxitin", "CLSI", "intermediate", **sa)                                        # non-binary consistent
+    add("Y6", None, 2018, "Kenya", "cefoxitin", "CLSI", "resistant", **sa); add("Y6", None, 2018, "Kenya", "cefoxitin", "CLSI", "susceptible", **sa)    # conflicting
     con.executemany("INSERT INTO t VALUES (" + ",".join(["?"] * 25) + ")", rows)
     con.execute(f"COPY t TO '{path}' (FORMAT PARQUET)")
 
@@ -114,12 +122,23 @@ def test_script(tmp_path):
         assert tuple(int(x) for x in ec.loc[k, cols]) == v, k
     assert (ec.n_country_values_gt1 == 0).all()
     for pair in ["Escherichia_coli__ciprofloxacin", "Klebsiella_pneumoniae__meropenem", "Staphylococcus_aureus__cefoxitin"]:    # country table must reconcile with usability_summary
-        cc = pd.read_csv(out / f"inspect_synthetic_{pair}_usability_by_country.csv").groupby("pheno_view")[cols].sum()
+        cc = pd.read_csv(out / f"inspect_synthetic_{pair}_usability_by_country.csv", keep_default_na=False).groupby("pheno_view")[cols].sum()
         us = pd.read_csv(out / f"inspect_synthetic_{pair}_usability_summary.csv").set_index("pheno_view")
         for vw in cc.index:
-            assert cc.loc[vw, "n_resistant"] == us.loc[vw, "phenotype_resistant"] and cc.loc[vw, "n_susceptible"] == us.loc[vw, "phenotype_susceptible"]
-            assert cc.loc[vw, "assembly_listed_resistant"] == us.loc[vw, "assembly_listed_resistant"]
-            assert cc.loc[vw, "n_conflicting"] == us.loc[vw, "phenotype_conflicting_biosamples"]
+            assert cc.loc[vw, "n_interpretable_biosamples"] == us.loc[vw, "phenotype_interpretable_biosamples"], (pair, vw)
+            assert cc.loc[vw, "n_conflicting"] == us.loc[vw, "phenotype_conflicting_biosamples"], (pair, vw)
+            assert cc.loc[vw, "n_nonbinary_consistent"] == us.loc[vw, "phenotype_nonbinary_consistent_biosamples"], (pair, vw)
+            assert cc.loc[vw, "n_resistant"] == us.loc[vw, "phenotype_resistant"] and cc.loc[vw, "n_susceptible"] == us.loc[vw, "phenotype_susceptible"], (pair, vw)
+            assert cc.loc[vw, "assembly_listed_resistant"] == us.loc[vw, "assembly_listed_resistant"], (pair, vw)
+            assert cc.loc[vw, "assembly_listed_susceptible"] == us.loc[vw, "assembly_listed_susceptible"], (pair, vw)
+    # country assignment rule (Staphylococcus pair, view A); keep_default_na=False so the '<NULL>' marker and the empty-string country are read back as written
+    sc = pd.read_csv(out / "inspect_synthetic_Staphylococcus_aureus__cefoxitin_usability_by_country.csv", keep_default_na=False)
+    sc = sc[sc.pheno_view == "A_resistance_phenotype_CLSI_rows"].set_index("country_original")
+    sexp = {"Kenya": (10, 1, 1, 6, 2, 6, 1), "<NULL>": (1, 0, 0, 1, 0, 0, 0), "<MULTIPLE>": (2, 0, 0, 0, 2, 0, 0), "": (1, 0, 0, 1, 0, 0, 0)}
+    assert set(sc.index) == set(sexp)                                                         # 'Uganda' never appears as a country of its own
+    for k, v in sexp.items():
+        assert tuple(int(x) for x in sc.loc[k, cols]) == v, k
+    assert int(sc.loc["<MULTIPLE>", "n_country_values_gt1"]) == 2 and int(sc.loc["Kenya", "n_country_values_gt1"]) == 0
     kc = pd.read_csv(out / (kp + "usability_by_country.csv")).set_index(["pheno_view", "country_original"])
     assert tuple(int(x) for x in kc.loc[("A_resistance_phenotype_CLSI_rows", "India"), cols]) == (3, 0, 0, 1, 2, 1, 1)      # K3 has an empty-string assembly
     sp = "inspect_synthetic_Staphylococcus_aureus__cefoxitin_"

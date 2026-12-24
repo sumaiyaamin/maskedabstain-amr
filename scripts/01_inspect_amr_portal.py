@@ -334,8 +334,13 @@ def main():
         save("usability_summary", usum)
 
         # ---- DIAGNOSTIC ONLY (no filtering, no label choice): per-view country class table. The four views stay in separate rows (pheno_view); never pooled.
-        # Country is taken per BioSample (min of the exact stored string, '<NULL>' if missing); n_country_values_gt1 counts BioSamples whose rows disagree.
-        geo = f"""geo AS (SELECT BioSample_ID, min({ORIG('country')}) AS country_original, count(DISTINCT {ORIG('country')}) AS n_cv FROM {T} WHERE {W} GROUP BY 1)"""
+        # Country assignment rule (per BioSample, over its pair rows). ORIG() already maps SQL NULL to the string '<NULL>' BEFORE min()/count(DISTINCT), so a missing
+        # country is an ordinary value here and is never silently dropped. If a BioSample's rows carry exactly one distinct stored value (including '<NULL>') it is
+        # assigned that value; if they carry more than one (e.g. missing on one row, 'Norway' on another, or two different countries) it is assigned the explicit
+        # bucket '<MULTIPLE>' instead of an arbitrary min(). An empty-string country stays '' (exact stored value, not mapped to '<NULL>').
+        geo = f"""geo AS (SELECT BioSample_ID, count(DISTINCT {ORIG('country')}) AS n_cv,
+                   CASE WHEN count(DISTINCT {ORIG('country')}) > 1 THEN '<MULTIPLE>' ELSE min({ORIG('country')}) END AS country_original
+                   FROM {T} WHERE {W} GROUP BY 1)"""
         isR, isS = "(p.status = 'consistent' AND p.value_normalized = 'resistant')", "(p.status = 'consistent' AND p.value_normalized = 'susceptible')"
         csels = [f"""SELECT '{vn}' AS pheno_view, g.country_original, count(*) AS n_interpretable_biosamples,
                 sum(CASE WHEN p.status = 'conflicting' THEN 1 ELSE 0 END) AS n_conflicting,
