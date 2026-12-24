@@ -54,3 +54,16 @@ Consequence for the design: the choice of label field is a methodological decisi
 - Supported in general: Humphries, Hindler, Shaffer, Campeau, "Evaluation of Ciprofloxacin and Levofloxacin Disk Diffusion and Etest Using the 2019 Enterobacteriaceae CLSI Breakpoints", J Clin Microbiol, doi:10.1128/jcm.01797-18 (page read via scrape). It states that some MICs are "susceptible by the 2018 breakpoints and not susceptible by the 2019 breakpoints", i.e. CLSI changed ciprofloxacin breakpoints for Enterobacteriaceae between 2018 and 2019. The numeric 2018/2019 values were not extracted by me; do not quote them from this log.
 - EUCAST history for ciprofloxacin: NOT verified.
 - NOT established: that breakpoint revisions explain the 145 and 127 disagreements in this file. The portal does not record which breakpoint edition produced `resistance_phenotype`, so the test is empirical: the script's `disagreement_by_year_*`, `disagreement_by_measurement_*` and `disagreement_by_standard_method_*` tables show where disagreement concentrates. If the disagreements sit at MIC values between the old and new breakpoints and at earlier collection years, that would be consistent with the hypothesis; if not, another explanation (source calls, unit or method issues, curation) is needed. No target label is selected.
+
+## D. First real run of the repository script (user-run in Colab, user-supplied output; not reproduced by me)
+Run with commit aff7a6e, release 2026-07, local parquet: 8,666,443 bytes, sha256 `ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62`, 1,714,486 rows, 34 columns. The script ran to completion on the real file and printed every section for both pairs. The output file contains no pytest result, so the synthetic-test status is still unknown to me.
+
+**Defect found in this run (D-019): the K. pneumoniae-meropenem pair included combination rows.** From the printed `antibiotic_name_variants`:
+| Quantity (as printed) | Value |
+|---|---|
+| `meropenem` rows / BioSamples | 8,073 / 8,057 |
+| `meropenem-vaborbactam` rows / BioSamples | 57 / 57 |
+| `totals` under the old filter | 8,130 rows, 8,063 BioSamples, 6,904 assemblies listed |
+Derived by arithmetic only (not a rerun): the union is 8,063 BioSamples, so 8,057 + 57 - 8,063 = 51 BioSamples have both names and 6 BioSamples have only the vaborbactam name. Under the exact filter the pair has 8,073 rows and 8,057 BioSamples. Any other BioSample-level K. pneumoniae count can move by at most 57 (one BioSample per removed row); the assembly-listed counts, label counts, conflicts and every usability row need the rerun. The printed K. pneumoniae tables are **superseded and must not be used**.
+
+E. coli-ciprofloxacin: the only antibiotic variant was `ciprofloxacin` (20,279 rows, 20,232 BioSamples), so the E. coli tables are unaffected by this defect and match the earlier manual counts (rows, BioSamples, 12,803 assemblies, 7,438 rows without assembly). The `Campylobacter coli` / `Streptococcus pneumoniae` lines are diagnostic substring matches only.

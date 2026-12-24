@@ -1,6 +1,7 @@
 """INSPECT ONLY (no label selection, no recoding, no deduplication, no filtering, no modelling).
 
 Describes the AMR Portal `phenotype.parquet` for each pair in configs/study.yaml, from a LOCAL parquet file.
+PAIR FILTER: exact (trimmed, case-insensitive) match on `species` and `antibiotic_name`; substring matches appear only in the *_variants diagnostics.
 DuckDB never reads over HTTP here; the only network step is the optional `--download` (requests, streaming, resumable).
 
 STATUS: the SQL below has NEVER been executed (duckdb/pyarrow unavailable in the authoring sandbox). Helper tests for the download
@@ -32,7 +33,7 @@ USABILITY (D-014). unit = distinct BioSample_ID; a row is NOT assumed to be one 
   Those verification tiers are future work (docs/DECISIONS.md D-014); the term "genomic-usable" is reserved for BioSamples that pass them.
 
 Outputs in --out (default results/tables): inspect_<release>_<pair>_<section>.csv, inspect_<release>_summary.json, _schema.json, _manifest.json
-Sections per pair: species_variants, antibiotic_name_variants, raw_value_inventory, totals, label_by_standard, label_overall, label_fields_crosstab,
+Sections per pair: species_variants, antibiotic_name_variants, pair_filter_reconciliation, raw_value_inventory, totals, label_by_standard, label_overall, label_fields_crosstab,
   label_disagreement, missingness, lab_method, by_year, by_country, by_publication_top, duplicate_biosamples, label_conflicts,
   usability_views, usability_original_strings, usability_summary, raw_assembly_label_counts_by_standard, countries_with_any_class_rows,
   disagreement_by_standard_method_{CLSI,EUCAST}, disagreement_by_year_{CLSI,EUCAST}, disagreement_by_measurement_{CLSI,EUCAST}.
@@ -213,18 +214,32 @@ def main():
     for p in cfg["pairs"]:
         sp, ab = p["species"], p["antibiotic"]
         pt = f"{tag(sp)}__{tag(ab)}"
-        W = f"lower(species) = lower('{esc(sp)}') AND lower(antibiotic_name) LIKE '%{esc(ab.lower())}%'"
+        # PAIR FILTER (D-019): EXACT match on trimmed, lower-cased species and antibiotic_name. No substring matching, so combination
+        # products (e.g. meropenem-vaborbactam) and related species (e.g. Campylobacter coli, Streptococcus pneumoniae) cannot enter the pair.
+        SPX = f"lower(trim(species)) = lower(trim('{esc(sp)}'))"
+        ABX = f"lower(trim(antibiotic_name)) = lower(trim('{esc(ab)}'))"
+        W = f"{SPX} AND {ABX}"
         print("\n" + "=" * 100 + f"\nPAIR: {sp} / {ab}\n" + "=" * 100)
         def save(name, df):
             df.to_csv(out / f"inspect_{a.release}_{pt}_{name}.csv", index=False)
             print(f"\n--- {name}"); print(df.to_string(index=False) if len(df) else "(empty)")
             return df
-        save("species_variants", Q(f"""SELECT species, organism, count(*) AS n_rows, count(DISTINCT BioSample_ID) AS n_biosamples
-            FROM {T} WHERE lower(species) LIKE '%{esc(sp.split()[-1].lower())}%' GROUP BY 1,2 ORDER BY 3 DESC"""))
-        names = save("antibiotic_name_variants", Q(f"""SELECT antibiotic_name AS antibiotic_name_original, count(*) AS n_rows,
-            count(DISTINCT BioSample_ID) AS n_biosamples FROM {T} WHERE {W} GROUP BY 1 ORDER BY 2 DESC"""))
-        if names.empty:
-            summary["pairs"][pt] = {"error": "no rows matched species/antibiotic"}; continue
+        # Diagnostics ONLY (substring matches shown so near-misses are visible); in_pair_filter says whether the row family is in the pair.
+        save("species_variants", Q(f"""SELECT species, organism, ({SPX}) AS in_pair_filter, count(*) AS n_rows, count(DISTINCT BioSample_ID) AS n_biosamples
+            FROM {T} WHERE lower(species) LIKE '%{esc(sp.split()[-1].lower())}%' GROUP BY 1,2,3 ORDER BY 3 DESC, 4 DESC"""))
+        names = save("antibiotic_name_variants", Q(f"""SELECT antibiotic_name AS antibiotic_name_original, ({ABX}) AS in_pair_filter, count(*) AS n_rows,
+            count(DISTINCT BioSample_ID) AS n_biosamples FROM {T} WHERE {SPX} AND lower(antibiotic_name) LIKE '%{esc(ab.lower())}%'
+            GROUP BY 1,2 ORDER BY 2 DESC, 3 DESC"""))
+        near = names[~names.in_pair_filter.astype(bool)]
+        if len(near): print(f"NOTE: {len(near)} near-match antibiotic_name variant(s) are EXCLUDED from this pair: {near.antibiotic_name_original.tolist()}")
+        save("pair_filter_reconciliation", Q(f"""SELECT 'exact species + exact antibiotic (USED for every table)' AS filter, count(*) AS n_rows, count(DISTINCT BioSample_ID) AS n_biosamples
+            FROM {T} WHERE {SPX} AND {ABX}
+            UNION ALL SELECT 'exact species + antibiotic LIKE (diagnostic only)', count(*), count(DISTINCT BioSample_ID) FROM {T}
+              WHERE {SPX} AND lower(antibiotic_name) LIKE '%{esc(ab.lower())}%'
+            UNION ALL SELECT 'species LIKE epithet + exact antibiotic (diagnostic only)', count(*), count(DISTINCT BioSample_ID) FROM {T}
+              WHERE lower(species) LIKE '%{esc(sp.split()[-1].lower())}%' AND {ABX}"""))
+        if not names.in_pair_filter.astype(bool).any():
+            summary["pairs"][pt] = {"error": "no rows matched species/antibiotic exactly"}; continue
         # exact strings of every label-like field next to their normalized key
         inv = " UNION ALL ".join([f"""SELECT '{f}' AS field, {ORIG(f)} AS value_original, length(CAST({f} AS VARCHAR)) AS length_original,
             {NORM(f)} AS value_normalized, count(*) AS n_rows, count(DISTINCT BioSample_ID) AS n_biosamples FROM {T} WHERE {W} GROUP BY 2,3,4"""
@@ -360,7 +375,7 @@ def main():
             FROM u GROUP BY 1,2 HAVING count(DISTINCT CASE WHEN lab='resistant' THEN BioSample_ID END) >= {int(a.min_per_class)}
               AND count(DISTINCT CASE WHEN lab='susceptible' THEN BioSample_ID END) >= {int(a.min_per_class)}""").sort_values(
             ["ast_standard_original", RC], ascending=[True, False]))
-        summary["pairs"][pt] = {"totals": tot.to_dict("records")[0], "label_overall": lab.to_dict("records"),
+        summary["pairs"][pt] = {"near_match_antibiotic_variants_excluded": near.to_dict("records"), "totals": tot.to_dict("records")[0], "label_overall": lab.to_dict("records"),
                                 "usability_summary": usum.to_dict("records"), "label_conflicts": conf.to_dict("records")[0],
                                 "raw_assembly_label_counts_by_standard": use.to_dict("records"),
                                 f"countries_with_any_class_rows_min{a.min_per_class}": both.to_dict("records")}

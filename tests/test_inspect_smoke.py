@@ -31,6 +31,11 @@ def build(path):
     add("K1", "GCA_k1", 2018, "India", "meropenem", "CLSI", "resistant", sp="Klebsiella pneumoniae")
     add("K2", "GCA_k2", 2018, "India", "meropenem", "CLSI", "susceptible", sp="Klebsiella pneumoniae")
     add("K3", "", 2018, "India", "meropenem", "CLSI", "susceptible", sp="Klebsiella pneumoniae")      # empty-string assembly: must not count as an assembly
+    # near-miss rows that the pair filter must EXCLUDE (D-019)
+    add("K1", "GCA_k1", 2018, "India", "meropenem-vaborbactam", "CLSI", "susceptible", sp="Klebsiella pneumoniae")   # same BioSample, combination product
+    add("K5", "GCA_k5", 2018, "India", "meropenem-vaborbactam", "CLSI", "resistant", sp="Klebsiella pneumoniae")     # vaborbactam-only BioSample
+    add("P1", "GCA_p1", 2018, "India", "meropenem", "CLSI", "resistant", sp="Streptococcus pneumoniae")             # '%pneumoniae%' species
+    add("C1", "GCA_c1", 2018, "India", "ciprofloxacin", "CLSI", "resistant", sp="Campylobacter coli")                # '%coli%' species
     con.executemany("INSERT INTO t VALUES (" + ",".join(["?"] * 25) + ")", rows)
     con.execute(f"COPY t TO '{path}' (FORMAT PARQUET)")
 
@@ -72,6 +77,21 @@ def test_script(tmp_path):
     assert dup.n_with_multiple_nonmissing_standards == 1                                                 # S12 (CLSI + EUCAST); S13 (CLSI + NULL) must not count
     assert dup.n_with_some_missing_and_some_nonmissing_standard == 1                                    # S13
     assert dup.n_with_multiple_assemblies == 0
+    kp = "inspect_synthetic_Klebsiella_pneumoniae__meropenem_"
+    kv = pd.read_csv(out / (kp + "antibiotic_name_variants.csv")).set_index("antibiotic_name_original")
+    assert bool(kv.loc["meropenem", "in_pair_filter"]) and not bool(kv.loc["meropenem-vaborbactam", "in_pair_filter"])
+    assert kv.loc["meropenem-vaborbactam", "n_biosamples"] == 2 and kv.loc["meropenem", "n_rows"] == 3
+    rec = pd.read_csv(out / (kp + "pair_filter_reconciliation.csv")).set_index("filter")
+    row = lambda prefix: rec[rec.index.str.startswith(prefix)].iloc[0]                # UNION ALL row order is not relied on
+    assert row("exact species + exact antibiotic").n_rows == 3
+    assert row("exact species + antibiotic LIKE").n_rows == 5                         # adds the 2 vaborbactam rows
+    assert row("species LIKE epithet + exact antibiotic").n_rows == 4                 # adds the Streptococcus pneumoniae meropenem row
+    assert (pd.read_csv(out / (kp + "label_conflicts.csv")).n_with_both_resistant_and_susceptible == 0).all()   # K1 meropenem R + vaborbactam S must not conflict
+    assert (pd.read_csv(out / (kp + "duplicate_biosamples.csv")).n_biosamples_with_multiple_rows == 0).all()
+    sv = pd.read_csv(out / (kp + "species_variants.csv")).set_index("species")
+    assert bool(sv.loc["Klebsiella pneumoniae", "in_pair_filter"]) and not bool(sv.loc["Streptococcus pneumoniae", "in_pair_filter"])
+    esv = pd.read_csv(out / "inspect_synthetic_Escherichia_coli__ciprofloxacin_species_variants.csv").set_index("species")
+    assert not bool(esv.loc["Campylobacter coli", "in_pair_filter"])
     for name in ["usability_views", "usability_original_strings", "raw_value_inventory", "raw_assembly_label_counts_by_standard", "countries_with_any_class_rows", "disagreement_by_year_CLSI", "disagreement_by_measurement_EUCAST", "disagreement_by_standard_method_CLSI"]:
         assert (out / f"inspect_synthetic_Escherichia_coli__ciprofloxacin_{name}.csv").exists()
     for name in ["totals", "label_disagreement", "missingness", "duplicate_biosamples", "usability_summary"]:
