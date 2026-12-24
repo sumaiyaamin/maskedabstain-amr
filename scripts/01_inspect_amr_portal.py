@@ -40,7 +40,7 @@ Sections per pair: species_variants, antibiotic_name_variants, pair_filter_recon
 Columns named n_biosamples_any_resistant_row / n_biosamples_any_susceptible_row count BioSamples having at least one such row; a conflicting
 BioSample is counted in BOTH, so these are not mutually exclusive and are NOT usable-isolate counts. usability_summary is the authoritative descriptive count.
 """
-import argparse, hashlib, json, pathlib, struct, sys, re
+import argparse, hashlib, json, pathlib, struct, subprocess, sys, re
 
 BASE = "https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases"
 KEYCOLS = ["assembly_ID", "SRA_accession", "collection_year", "ISO_country_code", "country", "host",
@@ -161,6 +161,25 @@ def download(url, dest, retries=5):
 def esc(x):
     return str(x).replace("'", "''")
 
+PAIR_FILTER_MODE = "exact_trim_lower_species_and_antibiotic_name"  # D-019; must match the SPX/ABX definitions below
+
+
+def provenance():
+    """Record which code produced the outputs: script SHA-256, git commit, dirty flag (tracked files only), pair-filter mode.
+    git fields are None when not run inside a git checkout (e.g. a copied script); script_sha256 is always recorded."""
+    here = pathlib.Path(__file__).resolve()
+    def git(*args):
+        try:
+            r = subprocess.run(["git", *args], cwd=here.parent, capture_output=True, text=True, timeout=20)
+            return r.stdout.strip() if r.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            return None
+    commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain", "--untracked-files=no") if commit else None
+    return {"script_sha256": sha256_of(here), "git_commit": commit,
+            "git_dirty": None if status is None else bool(status), "pair_filter_mode": PAIR_FILTER_MODE}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", required=True)
@@ -202,7 +221,7 @@ def main():
     schema = Q(f"DESCRIBE SELECT * FROM {T}")
     (out / f"inspect_{a.release}_schema.json").write_text(schema.to_json(orient="records", indent=2))
     manifest = {"release": a.release, "file": str(local), "bytes": local.stat().st_size, "sha256": sha256_of(local),
-                "n_rows": int(Q(f"SELECT count(*) AS n FROM {T}").n[0]), "n_columns": len(schema), "download": dl_info}
+                "n_rows": int(Q(f"SELECT count(*) AS n FROM {T}").n[0]), "n_columns": len(schema), "download": dl_info, **provenance()}
     (out / f"inspect_{a.release}_manifest.json").write_text(json.dumps(manifest, indent=2))
     print("MANIFEST", json.dumps(manifest))
     cols = set(schema.column_name)

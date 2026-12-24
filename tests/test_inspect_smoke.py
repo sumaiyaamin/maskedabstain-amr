@@ -48,6 +48,10 @@ def test_script(tmp_path):
                         "--config", str(cfg), "--out", str(out), "--min_per_class", "1"], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     s = json.loads((out / "inspect_synthetic_summary.json").read_text())
+    m = s["manifest"]                                               # provenance keys (see tests/test_provenance.py for values)
+    assert {"script_sha256", "git_commit", "git_dirty", "pair_filter_mode"} <= set(m)
+    assert m["pair_filter_mode"] == "exact_trim_lower_species_and_antibiotic_name"
+    assert json.loads((out / "inspect_synthetic_manifest.json").read_text())["script_sha256"] == m["script_sha256"]
     e = s["pairs"]["Escherichia_coli__ciprofloxacin"]
     assert e["totals"]["n_rows"] == 18 and e["totals"]["n_biosamples"] == 14
     assert e["totals"]["n_rows_missing_assembly"] == 3
