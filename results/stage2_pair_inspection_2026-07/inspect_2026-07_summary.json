@@ -1,0 +1,381 @@
+{
+  "manifest": {
+    "release": "2026-07",
+    "file": "phenotype.parquet (external user-provided source; not included)",
+    "bytes": 8666443,
+    "sha256": "ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62",
+    "n_rows": 1714486,
+    "n_columns": 34,
+    "download": null
+  },
+  "absent_columns": [],
+  "pairs": {
+    "Escherichia_coli__ciprofloxacin": {
+      "near_match_antibiotic_variants_excluded": [],
+      "totals": {
+        "n_rows": 20279,
+        "n_biosamples": 20232,
+        "n_assemblies": 12803,
+        "n_rows_missing_assembly": 7438.0
+      },
+      "label_overall": [
+        {
+          "resistance_phenotype_original": "susceptible",
+          "resistance_phenotype_normalized": "susceptible",
+          "n_rows": 13158,
+          "n_biosamples": 13140
+        },
+        {
+          "resistance_phenotype_original": "<NULL>",
+          "resistance_phenotype_normalized": "(NULL)",
+          "n_rows": 3553,
+          "n_biosamples": 3553
+        },
+        {
+          "resistance_phenotype_original": "resistant",
+          "resistance_phenotype_normalized": "resistant",
+          "n_rows": 3289,
+          "n_biosamples": 3285
+        },
+        {
+          "resistance_phenotype_original": "intermediate",
+          "resistance_phenotype_normalized": "intermediate",
+          "n_rows": 262,
+          "n_biosamples": 262
+        },
+        {
+          "resistance_phenotype_original": "non-susceptible",
+          "resistance_phenotype_normalized": "non-susceptible",
+          "n_rows": 17,
+          "n_biosamples": 17
+        }
+      ],
+      "usability_summary": [
+        {
+          "pheno_view": "A_resistance_phenotype_CLSI_rows",
+          "phenotype_interpretable_biosamples": 4521,
+          "phenotype_conflicting_biosamples": 0,
+          "phenotype_nonbinary_consistent_biosamples": 157,
+          "phenotype_binary_eligible": 4364,
+          "phenotype_resistant": 987,
+          "phenotype_susceptible": 3377,
+          "assembly_listed_binary_eligible": 4093,
+          "assembly_listed_resistant": 891,
+          "assembly_listed_susceptible": 3202,
+          "assembly_listed_binary_eligible_anyrow_in_file": 4093,
+          "assembly_listed_resistant_anyrow_in_file": 891,
+          "assembly_listed_susceptible_anyrow_in_file": 3202,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "B_resistance_phenotype_EUCAST_rows",
+          "phenotype_interpretable_biosamples": 4883,
+          "phenotype_conflicting_biosamples": 0,
+          "phenotype_nonbinary_consistent_biosamples": 90,
+          "phenotype_binary_eligible": 4793,
+          "phenotype_resistant": 1441,
+          "phenotype_susceptible": 3352,
+          "assembly_listed_binary_eligible": 1306,
+          "assembly_listed_resistant": 581,
+          "assembly_listed_susceptible": 725,
+          "assembly_listed_binary_eligible_anyrow_in_file": 1306,
+          "assembly_listed_resistant_anyrow_in_file": 581,
+          "assembly_listed_susceptible_anyrow_in_file": 725,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "C_Updated_phenotype_CLSI",
+          "phenotype_interpretable_biosamples": 12005,
+          "phenotype_conflicting_biosamples": 0,
+          "phenotype_nonbinary_consistent_biosamples": 271,
+          "phenotype_binary_eligible": 11734,
+          "phenotype_resistant": 4133,
+          "phenotype_susceptible": 7601,
+          "assembly_listed_binary_eligible": 9792,
+          "assembly_listed_resistant": 3189,
+          "assembly_listed_susceptible": 6603,
+          "assembly_listed_binary_eligible_anyrow_in_file": 9792,
+          "assembly_listed_resistant_anyrow_in_file": 3189,
+          "assembly_listed_susceptible_anyrow_in_file": 6603,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "D_Updated_phenotype_EUCAST",
+          "phenotype_interpretable_biosamples": 13908,
+          "phenotype_conflicting_biosamples": 0,
+          "phenotype_nonbinary_consistent_biosamples": 252,
+          "phenotype_binary_eligible": 13656,
+          "phenotype_resistant": 6036,
+          "phenotype_susceptible": 7620,
+          "assembly_listed_binary_eligible": 11665,
+          "assembly_listed_resistant": 5054,
+          "assembly_listed_susceptible": 6611,
+          "assembly_listed_binary_eligible_anyrow_in_file": 11665,
+          "assembly_listed_resistant_anyrow_in_file": 5054,
+          "assembly_listed_susceptible_anyrow_in_file": 6611,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        }
+      ],
+      "label_conflicts": {
+        "n_biosamples_with_resistant_or_susceptible_row": 16422,
+        "n_with_multiple_rows": 25.0,
+        "n_with_both_resistant_and_susceptible": 3.0
+      },
+      "raw_assembly_label_counts_by_standard": [
+        {
+          "ast_standard_original": "<NULL>",
+          "n_biosamples": 4201,
+          "n_biosamples_any_resistant_row": 412,
+          "n_biosamples_any_susceptible_row": 3789
+        },
+        {
+          "ast_standard_original": "CLSI",
+          "n_biosamples": 4093,
+          "n_biosamples_any_resistant_row": 891,
+          "n_biosamples_any_susceptible_row": 3202
+        },
+        {
+          "ast_standard_original": "EUCAST",
+          "n_biosamples": 1306,
+          "n_biosamples_any_resistant_row": 581,
+          "n_biosamples_any_susceptible_row": 725
+        },
+        {
+          "ast_standard_original": "EU",
+          "n_biosamples": 41,
+          "n_biosamples_any_resistant_row": 0,
+          "n_biosamples_any_susceptible_row": 41
+        },
+        {
+          "ast_standard_original": "SFM",
+          "n_biosamples": 2,
+          "n_biosamples_any_resistant_row": 1,
+          "n_biosamples_any_susceptible_row": 1
+        }
+      ],
+      "countries_with_any_class_rows_min30": [
+        {
+          "ast_standard_original": "<NULL>",
+          "country_original": "United States of America",
+          "n_biosamples_any_resistant_row": 275,
+          "n_biosamples_any_susceptible_row": 3622
+        },
+        {
+          "ast_standard_original": "<NULL>",
+          "country_original": "United Kingdom of Great Britain and Northern Ireland",
+          "n_biosamples_any_resistant_row": 64,
+          "n_biosamples_any_susceptible_row": 133
+        },
+        {
+          "ast_standard_original": "CLSI",
+          "country_original": "United States of America",
+          "n_biosamples_any_resistant_row": 672,
+          "n_biosamples_any_susceptible_row": 1900
+        },
+        {
+          "ast_standard_original": "EUCAST",
+          "country_original": "Thailand",
+          "n_biosamples_any_resistant_row": 89,
+          "n_biosamples_any_susceptible_row": 46
+        },
+        {
+          "ast_standard_original": "EUCAST",
+          "country_original": "Germany",
+          "n_biosamples_any_resistant_row": 44,
+          "n_biosamples_any_susceptible_row": 79
+        }
+      ]
+    },
+    "Klebsiella_pneumoniae__meropenem": {
+      "near_match_antibiotic_variants_excluded": [
+        {
+          "antibiotic_name_original": "meropenem-vaborbactam",
+          "in_pair_filter": false,
+          "n_rows": 57,
+          "n_biosamples": 57
+        }
+      ],
+      "totals": {
+        "n_rows": 8073,
+        "n_biosamples": 8057,
+        "n_assemblies": 6898,
+        "n_rows_missing_assembly": 1159.0
+      },
+      "label_overall": [
+        {
+          "resistance_phenotype_original": "susceptible",
+          "resistance_phenotype_normalized": "susceptible",
+          "n_rows": 3050,
+          "n_biosamples": 3048
+        },
+        {
+          "resistance_phenotype_original": "<NULL>",
+          "resistance_phenotype_normalized": "(NULL)",
+          "n_rows": 3021,
+          "n_biosamples": 3020
+        },
+        {
+          "resistance_phenotype_original": "resistant",
+          "resistance_phenotype_normalized": "resistant",
+          "n_rows": 1826,
+          "n_biosamples": 1821
+        },
+        {
+          "resistance_phenotype_original": "intermediate",
+          "resistance_phenotype_normalized": "intermediate",
+          "n_rows": 175,
+          "n_biosamples": 175
+        },
+        {
+          "resistance_phenotype_original": "susceptible-dose dependent",
+          "resistance_phenotype_normalized": "susceptible-dose dependent",
+          "n_rows": 1,
+          "n_biosamples": 1
+        }
+      ],
+      "usability_summary": [
+        {
+          "pheno_view": "A_resistance_phenotype_CLSI_rows",
+          "phenotype_interpretable_biosamples": 2671,
+          "phenotype_conflicting_biosamples": 0,
+          "phenotype_nonbinary_consistent_biosamples": 63,
+          "phenotype_binary_eligible": 2608,
+          "phenotype_resistant": 870,
+          "phenotype_susceptible": 1738,
+          "assembly_listed_binary_eligible": 2231,
+          "assembly_listed_resistant": 709,
+          "assembly_listed_susceptible": 1522,
+          "assembly_listed_binary_eligible_anyrow_in_file": 2231,
+          "assembly_listed_resistant_anyrow_in_file": 709,
+          "assembly_listed_susceptible_anyrow_in_file": 1522,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "B_resistance_phenotype_EUCAST_rows",
+          "phenotype_interpretable_biosamples": 1348,
+          "phenotype_conflicting_biosamples": 1,
+          "phenotype_nonbinary_consistent_biosamples": 99,
+          "phenotype_binary_eligible": 1248,
+          "phenotype_resistant": 419,
+          "phenotype_susceptible": 829,
+          "assembly_listed_binary_eligible": 1069,
+          "assembly_listed_resistant": 330,
+          "assembly_listed_susceptible": 739,
+          "assembly_listed_binary_eligible_anyrow_in_file": 1069,
+          "assembly_listed_resistant_anyrow_in_file": 330,
+          "assembly_listed_susceptible_anyrow_in_file": 739,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "C_Updated_phenotype_CLSI",
+          "phenotype_interpretable_biosamples": 6253,
+          "phenotype_conflicting_biosamples": 1,
+          "phenotype_nonbinary_consistent_biosamples": 242,
+          "phenotype_binary_eligible": 6010,
+          "phenotype_resistant": 2665,
+          "phenotype_susceptible": 3345,
+          "assembly_listed_binary_eligible": 5304,
+          "assembly_listed_resistant": 2107,
+          "assembly_listed_susceptible": 3197,
+          "assembly_listed_binary_eligible_anyrow_in_file": 5304,
+          "assembly_listed_resistant_anyrow_in_file": 2107,
+          "assembly_listed_susceptible_anyrow_in_file": 3197,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        },
+        {
+          "pheno_view": "D_Updated_phenotype_EUCAST",
+          "phenotype_interpretable_biosamples": 6254,
+          "phenotype_conflicting_biosamples": 4,
+          "phenotype_nonbinary_consistent_biosamples": 513,
+          "phenotype_binary_eligible": 5737,
+          "phenotype_resistant": 2150,
+          "phenotype_susceptible": 3587,
+          "assembly_listed_binary_eligible": 5041,
+          "assembly_listed_resistant": 1619,
+          "assembly_listed_susceptible": 3422,
+          "assembly_listed_binary_eligible_anyrow_in_file": 5041,
+          "assembly_listed_resistant_anyrow_in_file": 1619,
+          "assembly_listed_susceptible_anyrow_in_file": 3422,
+          "D008_n_ge_500": true,
+          "D008_R_ge_200": true,
+          "D008_S_ge_200": true,
+          "D008_lineages_ge_10": "not_evaluable_here",
+          "D008_flag_basis": "assembly_listed_upper_bound_not_verified"
+        }
+      ],
+      "label_conflicts": {
+        "n_biosamples_with_resistant_or_susceptible_row": 4869,
+        "n_with_multiple_rows": 6.0,
+        "n_with_both_resistant_and_susceptible": 0.0
+      },
+      "raw_assembly_label_counts_by_standard": [
+        {
+          "ast_standard_original": "CLSI",
+          "n_biosamples": 2231,
+          "n_biosamples_any_resistant_row": 709,
+          "n_biosamples_any_susceptible_row": 1522
+        },
+        {
+          "ast_standard_original": "EUCAST",
+          "n_biosamples": 1070,
+          "n_biosamples_any_resistant_row": 330,
+          "n_biosamples_any_susceptible_row": 740
+        },
+        {
+          "ast_standard_original": "<NULL>",
+          "n_biosamples": 569,
+          "n_biosamples_any_resistant_row": 156,
+          "n_biosamples_any_susceptible_row": 413
+        }
+      ],
+      "countries_with_any_class_rows_min30": [
+        {
+          "ast_standard_original": "<NULL>",
+          "country_original": "United States of America",
+          "n_biosamples_any_resistant_row": 119,
+          "n_biosamples_any_susceptible_row": 125
+        },
+        {
+          "ast_standard_original": "CLSI",
+          "country_original": "United States of America",
+          "n_biosamples_any_resistant_row": 532,
+          "n_biosamples_any_susceptible_row": 1177
+        },
+        {
+          "ast_standard_original": "CLSI",
+          "country_original": "Pakistan",
+          "n_biosamples_any_resistant_row": 70,
+          "n_biosamples_any_susceptible_row": 136
+        }
+      ]
+    }
+  }
+}

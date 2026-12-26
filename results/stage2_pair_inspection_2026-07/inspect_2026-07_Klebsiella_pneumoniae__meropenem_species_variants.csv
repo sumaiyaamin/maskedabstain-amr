@@ -1,0 +1,4 @@
+species,organism,in_pair_filter,n_rows,n_biosamples
+Klebsiella pneumoniae,Klebsiella pneumoniae,True,133136,10250
+Streptococcus pneumoniae,Streptococcus pneumoniae,False,92664,15741
+Klebsiella quasipneumoniae,Klebsiella quasipneumoniae,False,259,27

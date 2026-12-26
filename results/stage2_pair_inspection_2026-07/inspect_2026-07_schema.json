@@ -1,0 +1,274 @@
+[
+  {
+    "column_name": "BioSample_ID",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "SRA_accession",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "assembly_ID",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "collection_year",
+    "column_type": "INTEGER",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "ISO_country_code",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "host",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "host_age",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "host_sex",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "isolate",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "isolation_source",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "isolation_source_category",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "isolation_latitude",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "isolation_longitude",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "genus",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "organism",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "AMR_associated_publications",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "Updated_phenotype_CLSI",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "Updated_phenotype_EUCAST",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "used_ECOFF",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "database",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "antibiotic_name",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "ast_standard",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "laboratory_typing_method",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "measurement",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "measurement_sign",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "measurement_units",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "platform",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "resistance_phenotype",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "species",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "antibiotic_ontology",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "antibiotic_ontology_link",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "country",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "geographical_region",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  },
+  {
+    "column_name": "geographical_subregion",
+    "column_type": "VARCHAR",
+    "null": "YES",
+    "key": null,
+    "default": null,
+    "extra": null
+  }
+]

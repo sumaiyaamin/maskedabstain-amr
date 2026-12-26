@@ -1,0 +1,14 @@
+pheno_view,value_normalized,value_original,n_rows,n_biosamples
+A_resistance_phenotype_CLSI_rows,susceptible,susceptible,1738,1738
+A_resistance_phenotype_CLSI_rows,resistant,resistant,870,870
+A_resistance_phenotype_CLSI_rows,intermediate,intermediate,63,63
+B_resistance_phenotype_EUCAST_rows,susceptible,susceptible,831,830
+B_resistance_phenotype_EUCAST_rows,resistant,resistant,421,419
+B_resistance_phenotype_EUCAST_rows,intermediate,intermediate,99,99
+B_resistance_phenotype_EUCAST_rows,susceptible-dose dependent,susceptible-dose dependent,1,1
+C_Updated_phenotype_CLSI,susceptible,susceptible,3349,3346
+C_Updated_phenotype_CLSI,resistant,resistant,2677,2666
+C_Updated_phenotype_CLSI,intermediate,intermediate,242,242
+D_Updated_phenotype_EUCAST,susceptible,susceptible,3591,3588
+D_Updated_phenotype_EUCAST,resistant,resistant,2161,2154
+D_Updated_phenotype_EUCAST,intermediate,intermediate,518,516

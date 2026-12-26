@@ -9,6 +9,15 @@
 - Terminology (D-014): unit = distinct `BioSample_ID` (not assumed to be one independent isolate). **Assembly-listed** = the portal lists a non-empty `assembly_ID` for the BioSample; it is an **upper bound**, not "genomic-usable". Genomic-usable (assembly retrievable, QC-passed, AST-genome link validated) has **not been checked for any BioSample**.
 - The four phenotype views are never pooled: A = `resistance_phenotype` on rows with `ast_standard` = CLSI; B = same for EUCAST; C = `Updated_phenotype_CLSI`; D = `Updated_phenotype_EUCAST`. Binary-eligible = one consistent value, exactly resistant or susceptible.
 
+**Final audit provenance update (2026-12-26):** the report's original counts were
+transcribed from the user's corrected Colab output as described above. For the
+final audit, `scripts/01_inspect_amr_portal.py` was independently rerun against
+the checksum-matched user-provided file with the exact pair filter. The output
+tables are now preserved in `results/stage2_pair_inspection_2026-07/`, and the
+view totals reproduce the report. The new run does not recover the historical
+Colab outputs; its environment-specific source path is intentionally omitted
+from the committed manifests.
+
 ## 1. Pair overview (exact filter on `species` and `antibiotic_name`)
 | Quantity | E. coli - ciprofloxacin | K. pneumoniae - meropenem |
 |---|---|---|

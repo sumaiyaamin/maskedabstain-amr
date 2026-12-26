@@ -1,0 +1,24 @@
+field,value_original,length_original,value_normalized,n_rows,n_biosamples
+Updated_phenotype_CLSI,<NULL>,,(NULL),8270,8253
+Updated_phenotype_CLSI,susceptible,11,susceptible,7602,7601
+Updated_phenotype_CLSI,resistant,9,resistant,4136,4133
+Updated_phenotype_CLSI,intermediate,12,intermediate,271,271
+Updated_phenotype_EUCAST,susceptible,11,susceptible,7621,7620
+Updated_phenotype_EUCAST,<NULL>,,(NULL),6367,6367
+Updated_phenotype_EUCAST,resistant,9,resistant,6039,6036
+Updated_phenotype_EUCAST,intermediate,12,intermediate,252,252
+ast_standard,<NULL>,,(NULL),10830,10823
+ast_standard,EUCAST,6,eucast,4884,4883
+ast_standard,CLSI,4,clsi,4522,4521
+ast_standard,EU,2,eu,41,41
+ast_standard,SFM,3,sfm,2,2
+laboratory_typing_method,broth dilution,14,broth dilution,12788,12788
+laboratory_typing_method,disk diffusion,14,disk diffusion,4451,4451
+laboratory_typing_method,<NULL>,,(NULL),1733,1726
+laboratory_typing_method,agar dilution,13,agar dilution,1194,1194
+laboratory_typing_method,E-test,6,e-test,113,113
+resistance_phenotype,susceptible,11,susceptible,13158,13140
+resistance_phenotype,<NULL>,,(NULL),3553,3553
+resistance_phenotype,resistant,9,resistant,3289,3285
+resistance_phenotype,intermediate,12,intermediate,262,262
+resistance_phenotype,non-susceptible,15,non-susceptible,17,17

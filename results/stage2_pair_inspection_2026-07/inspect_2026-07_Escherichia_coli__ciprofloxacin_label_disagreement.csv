@@ -1,0 +1,16 @@
+comparison,first_original,second_original,first_normalized,second_normalized,n_rows
+"first=Updated_phenotype_CLSI, second=Updated_phenotype_EUCAST",intermediate,susceptible,intermediate,susceptible,19
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",resistant,susceptible,resistant,susceptible,156
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",susceptible,resistant,susceptible,resistant,150
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",intermediate,resistant,intermediate,resistant,98
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",intermediate,susceptible,intermediate,susceptible,74
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",susceptible,intermediate,susceptible,intermediate,73
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",resistant,intermediate,resistant,intermediate,44
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",susceptible,non-susceptible,susceptible,non-susceptible,17
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",resistant,susceptible,resistant,susceptible,1910
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",susceptible,resistant,susceptible,resistant,150
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",intermediate,resistant,intermediate,resistant,98
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",susceptible,intermediate,susceptible,intermediate,75
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",intermediate,susceptible,intermediate,susceptible,62
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",resistant,intermediate,resistant,intermediate,44
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",susceptible,non-susceptible,susceptible,non-susceptible,17

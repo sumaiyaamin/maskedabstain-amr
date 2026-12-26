@@ -1,0 +1,41 @@
+country_original,region_original,n_biosamples,n_biosamples_any_resistant_row,n_biosamples_any_susceptible_row
+United States of America,Americas,2660,819,1411
+Japan,Asia,801,0,0
+Norway,Europe,645,1,638
+Italy,Europe,588,213,6
+Viet Nam,Asia,357,322,31
+Ireland,Europe,266,121,67
+<NULL>,<NULL>,258,104,140
+Pakistan,Asia,215,70,142
+Australia,Oceania,197,13,184
+Turkey,Asia,164,2,2
+Greece,Europe,155,26,0
+Spain,Europe,136,0,0
+Serbia,Europe,132,0,0
+Nepal,Asia,106,22,75
+China,Asia,106,0,0
+Tunisia,Africa,96,59,25
+Belgium,Europe,76,0,0
+Romania,Europe,75,0,0
+Croatia,Europe,75,0,0
+Thailand,Asia,74,2,71
+Israel,Asia,69,2,0
+Germany,Europe,63,2,4
+United Kingdom of Great Britain and Northern Ireland,Europe,60,0,0
+Barbados,Americas,55,1,53
+Poland,Europe,53,0,0
+France,Europe,47,0,0
+Hungary,Europe,43,0,0
+Canada,Americas,41,0,15
+Slovakia,Europe,40,0,0
+Nigeria,Africa,37,0,37
+Dominica,Americas,30,0,30
+Brazil,Americas,30,23,6
+Czechia,Europe,28,0,0
+Austria,Europe,28,0,0
+Haiti,Americas,25,0,25
+Denmark,Europe,20,0,0
+Belize,Americas,19,0,19
+Luxembourg,Europe,19,0,0
+Saint Lucia,Americas,19,0,19
+Montenegro,Europe,18,0,0

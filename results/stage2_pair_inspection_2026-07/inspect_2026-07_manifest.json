@@ -1,0 +1,9 @@
+{
+  "release": "2026-07",
+  "file": "phenotype.parquet (external user-provided source; not included)",
+  "bytes": 8666443,
+  "sha256": "ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62",
+  "n_rows": 1714486,
+  "n_columns": 34,
+  "download": null
+}

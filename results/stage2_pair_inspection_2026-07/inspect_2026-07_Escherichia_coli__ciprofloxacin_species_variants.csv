@@ -1,0 +1,3 @@
+species,organism,in_pair_filter,n_rows,n_biosamples
+Escherichia coli,Escherichia coli,True,364276,23671
+Campylobacter coli,Campylobacter coli,False,16461,1838

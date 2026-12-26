@@ -10,7 +10,8 @@
   `isolation_source_category`.
 - Licence: CC-BY 4.0 (stated in the CABBAGE paper, PMC13501133, which describes the compiled database behind the portal).
 - Scale (from that paper): >170,000 sequenced isolates, >1.7 million genome–phenotype pairs across WHO priority pathogens.
-  **Counts for our two pairs are NOT yet known** – run `scripts/01_download_amr_portal.py --inspect`.
+  Counts for the two provisional pairs were inspected in the checksum-matched 2026-07 phenotype file; see
+  `PAIR_FEASIBILITY_REPORT.md` and the reproducible outputs under `results/stage2_pair_inspection_2026-07/`.
 
 ## Known risks (check before modelling)
 1. **Pooled sources** – phenotypes come from many studies/labs; labels differ by method, standard (CLSI/EUCAST) and breakpoint
@@ -19,8 +20,10 @@
    needs the genomes themselves (Mash on assemblies) or MLST – gene-content Jaccard over AMR genes alone is a weak proxy.
 3. **Assemblies**: the portal's genome folders hold GFF + AMRFinderPlus TSV; whether the GFF embeds sequence is UNVERIFIED.
    Fallback: fetch FASTA by `assembly_ID` (GCA_...) from NCBI/ENA.
-4. **Geography/time**: `country`, `collection_year` are nullable; the share missing for our pairs is unknown.
-5. **Class balance**: unknown until inspected; ciprofloxacin in *E. coli* and meropenem in *K. pneumoniae* may both be skewed.
+4. **Geography/time**: `country` and `collection_year` are nullable; pair-level missingness and source concentration were inspected,
+   but updated-label view-specific geography/publication distributions remain incomplete.
+5. **Class balance**: pair/view-specific counts are descriptive only; see the feasibility report. Assembly-listed counts are not
+   verified usable genomes, and lineage counts remain unknown.
 
 ## Secondary / external sources (all UNVERIFIED for our use – check access, licence, phenotype method first)
 - **BV-BRC** AMR phenotypes (documented at bv-brc.org/docs/data_protocols/antimicrobial_resistance.html) – overlaps heavily with
@@ -34,4 +37,12 @@
 ## Update 2026-12-22
 - Inspection uses `phenotype.parquet` with DISTINCT BioSample_ID (the merged view has one row per gene hit x phenotype).
 - Country holdout = provisional geographic proxy only (D-002). Overlap with BV-BRC/NCBI sources used by published studies (e.g. Neupane 2026, PredKlebAMR) must be checked before calling any set external.
-- Counts for both pairs are UNKNOWN until the user runs the inspect script; nothing has been downloaded.
+- At that date, the pair counts had not been established and no dataset was present. This historical note is superseded by the
+  2026-12-26 update below.
+
+## Update 2026-12-26
+- The checksum-matched AMR Portal `2026-07` phenotype file was provided as an external workspace upload and analyzed without being
+  copied or changed. Size: 8,666,443 bytes; SHA-256:
+  `ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62`.
+- The exact-filter pair inspection and the censored-MIC analysis completed. The source parquet is not included in the repository.
+- Neither pair nor phenotype view was selected. Genome retrieval/QC, AST-genome linkage, lineage feasibility, and D-010 remain open.

@@ -1,0 +1,31 @@
+comparison,matching_scheme,category,n_observations,n_distinct_biosamples,match_ast_standard,match_laboratory_typing_method,updated_eucast_resistant,updated_eucast_intermediate,updated_eucast_susceptible,updated_eucast_n_labelled,updated_eucast_resistant_rate_among_labelled,raw_resistant,raw_intermediate,raw_susceptible,raw_n_labelled,raw_resistant_rate_among_labelled,match_platform,match_database
+le_0.5_vs_exact_0.5,ast_standard_and_method,le_0.5,1597,1597,clsi,broth dilution,1597,0,0,1597,1.0,0,0,1597,1597,0.0,,
+le_0.5_vs_exact_0.5,ast_standard_and_method,exact_0.5,40,40,clsi,broth dilution,0,40,0,40,0.0,0,36,4,40,0.0,,
+le_0.5_vs_exact_0.5,ast_standard_and_method,le_0.5,18,18,eucast,broth dilution,18,0,0,18,1.0,0,0,18,18,0.0,,
+le_0.5_vs_exact_0.5,ast_standard_and_method,exact_0.5,92,92,eucast,broth dilution,0,92,0,92,0.0,68,6,18,92,0.73913,,
+le_0.5_vs_exact_0.5,standard_method_platform,le_0.5,2,2,clsi,broth dilution,2,0,0,2,1.0,0,0,2,2,0.0,vitek,
+le_0.5_vs_exact_0.5,standard_method_platform,exact_0.5,30,30,clsi,broth dilution,0,30,0,30,0.0,0,30,0,30,0.0,vitek,
+le_0.5_vs_exact_0.5,standard_method_platform_database,le_0.5,2,2,clsi,broth dilution,2,0,0,2,1.0,0,0,2,2,0.0,vitek,ncbi_antibiogram
+le_0.5_vs_exact_0.5,standard_method_platform_database,exact_0.5,30,30,clsi,broth dilution,0,30,0,30,0.0,0,30,0,30,0.0,vitek,ncbi_antibiogram
+le_0.5_vs_exact_0.5,platform_only,le_0.5,148,148,,,148,0,0,148,1.0,0,0,0,0,,sensititre,
+le_0.5_vs_exact_0.5,platform_only,exact_0.5,89,89,,,0,89,0,89,0.0,78,6,2,86,0.906977,sensititre,
+le_0.5_vs_exact_0.5,platform_only,le_0.5,7,7,,,7,0,0,7,1.0,0,0,7,7,0.0,vitek,
+le_0.5_vs_exact_0.5,platform_only,exact_0.5,61,61,,,0,61,0,61,0.0,10,31,19,60,0.166667,vitek,
+le_0.5_vs_exact_0.5,database_only,le_0.5,1598,1598,,,1598,0,0,1598,1.0,0,0,1598,1598,0.0,,ncbi_antibiogram
+le_0.5_vs_exact_0.5,database_only,exact_0.5,105,105,,,0,105,0,105,0.0,65,36,3,104,0.625,,ncbi_antibiogram
+le_0.5_vs_exact_0.5,database_only,le_0.5,5,5,,,5,0,0,5,1.0,0,0,5,5,0.0,,ncbi_antibiogram;ndaro;patric
+le_0.5_vs_exact_0.5,database_only,exact_0.5,2,2,,,0,2,0,2,0.0,0,0,2,2,0.0,,ncbi_antibiogram;ndaro;patric
+le_0.5_vs_exact_0.5,database_only,le_0.5,17,17,,,17,0,0,17,1.0,0,0,17,17,0.0,,patric
+le_0.5_vs_exact_0.5,database_only,exact_0.5,38,38,,,0,38,0,38,0.0,3,0,18,21,0.142857,,patric
+le_1_vs_exact_1,ast_standard_and_method,le_1,102,102,clsi,broth dilution,102,0,0,102,1.0,0,0,102,102,0.0,,
+le_1_vs_exact_1,ast_standard_and_method,exact_1,146,146,clsi,broth dilution,146,0,0,146,1.0,18,0,128,146,0.123288,,
+le_1_vs_exact_1,standard_method_platform,le_1,99,99,clsi,broth dilution,99,0,0,99,1.0,0,0,99,99,0.0,sensititre,
+le_1_vs_exact_1,standard_method_platform,exact_1,5,5,clsi,broth dilution,5,0,0,5,1.0,3,0,2,5,0.6,sensititre,
+le_1_vs_exact_1,standard_method_platform_database,le_1,99,99,clsi,broth dilution,99,0,0,99,1.0,0,0,99,99,0.0,sensititre,ncbi_antibiogram
+le_1_vs_exact_1,standard_method_platform_database,exact_1,3,3,clsi,broth dilution,3,0,0,3,1.0,3,0,0,3,1.0,sensititre,ncbi_antibiogram
+le_1_vs_exact_1,platform_only,le_1,100,100,,,100,0,0,100,1.0,0,0,99,99,0.0,sensititre,
+le_1_vs_exact_1,platform_only,exact_1,21,21,,,21,0,0,21,1.0,17,0,2,19,0.894737,sensititre,
+le_1_vs_exact_1,database_only,le_1,101,101,,,101,0,0,101,1.0,0,0,100,100,0.0,,ncbi_antibiogram
+le_1_vs_exact_1,database_only,exact_1,161,161,,,161,0,0,161,1.0,32,0,129,161,0.198758,,ncbi_antibiogram
+le_1_vs_exact_1,database_only,le_1,3,3,,,3,0,0,3,1.0,0,0,3,3,0.0,,ncbi_antibiogram;ndaro;patric
+le_1_vs_exact_1,database_only,exact_1,8,8,,,8,0,0,8,1.0,0,0,8,8,0.0,,ncbi_antibiogram;ndaro;patric

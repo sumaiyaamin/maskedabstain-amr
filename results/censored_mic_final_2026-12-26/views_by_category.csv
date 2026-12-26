@@ -1,0 +1,17 @@
+view,category,n_biosamples,n_assembly_listed_biosamples,n_biosamples_with_multiple_labelled_observations,n_biosamples_with_mixed_measurement_categories,n_conflicting_biosamples,n_resistant_biosamples,n_intermediate_biosamples,n_susceptible_biosamples,n_other_consistent_biosamples
+A_resistance_phenotype_CLSI_rows,le_0.5,1597,1597,0,0,0,0,0,1597,0
+A_resistance_phenotype_CLSI_rows,exact_0.5,43,43,0,0,0,0,36,7,0
+A_resistance_phenotype_CLSI_rows,le_1,103,99,0,0,0,0,0,103,0
+A_resistance_phenotype_CLSI_rows,exact_1,149,149,0,0,0,18,0,131,0
+B_resistance_phenotype_EUCAST_rows,le_0.5,18,18,0,0,0,0,0,18,0
+B_resistance_phenotype_EUCAST_rows,exact_0.5,103,77,0,0,0,79,6,18,0
+B_resistance_phenotype_EUCAST_rows,le_1,0,0,0,0,0,0,0,0,0
+B_resistance_phenotype_EUCAST_rows,exact_1,41,24,0,0,0,25,15,1,0
+C_Updated_phenotype_CLSI,le_0.5,0,0,0,0,0,0,0,0,0
+C_Updated_phenotype_CLSI,exact_0.5,186,153,0,0,0,0,186,0,0
+C_Updated_phenotype_CLSI,le_1,0,0,0,0,0,0,0,0,0
+C_Updated_phenotype_CLSI,exact_1,460,442,0,0,0,460,0,0,0
+D_Updated_phenotype_EUCAST,le_0.5,1768,1765,0,0,0,1768,0,0,0
+D_Updated_phenotype_EUCAST,exact_0.5,186,153,0,0,0,0,186,0,0
+D_Updated_phenotype_EUCAST,le_1,135,100,0,0,0,135,0,0,0
+D_Updated_phenotype_EUCAST,exact_1,460,442,0,0,0,460,0,0,0

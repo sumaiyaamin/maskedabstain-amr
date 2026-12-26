@@ -1,0 +1,6 @@
+resistance_phenotype_original,resistance_phenotype_normalized,n_rows,n_biosamples
+susceptible,susceptible,3050,3048
+<NULL>,(NULL),3021,3020
+resistant,resistant,1826,1821
+intermediate,intermediate,175,175
+susceptible-dose dependent,susceptible-dose dependent,1,1

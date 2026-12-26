@@ -1,0 +1,6 @@
+resistance_phenotype_original,resistance_phenotype_normalized,n_rows,n_biosamples
+susceptible,susceptible,13158,13140
+<NULL>,(NULL),3553,3553
+resistant,resistant,3289,3285
+intermediate,intermediate,262,262
+non-susceptible,non-susceptible,17,17

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="419" viewBox="0 0 1100 419">
+<style>text{font-family:Arial,sans-serif;font-size:14px}.title{font-size:20px;font-weight:bold}.small{font-size:12px}</style>
+<text x="20" y="30" class="title">Raw and updated EUCAST labels by MIC category</text>
+<text x="20" y="52" class="small">Counts are observations; each bar uses its category row count as denominator.</text>
+<rect x="300" y="66" width="12" height="12" fill="#b2182b"/>
+<text x="318" y="77">resistant</text>
+<rect x="475" y="66" width="12" height="12" fill="#fdae61"/>
+<text x="493" y="77">intermediate</text>
+<rect x="650" y="66" width="12" height="12" fill="#1a9850"/>
+<text x="668" y="77">susceptible</text>
+<rect x="825" y="66" width="12" height="12" fill="#bdbdbd"/>
+<text x="843" y="77">other or missing</text>
+<text x="20" y="122">le_0.5 — Raw phenotype</text>
+<rect x="300.00" y="105" width="549.77" height="22" fill="#1a9850"><title>susceptible: 1620 / 1768</title></rect>
+<rect x="849.77" y="105" width="50.23" height="22" fill="#bdbdbd"><title>other/missing: 148 / 1768</title></rect>
+<text x="912" y="122" class="small">1768</text>
+<text x="20" y="160">le_0.5 — Updated EUCAST</text>
+<rect x="300.00" y="143" width="600.00" height="22" fill="#b2182b"><title>resistant: 1768 / 1768</title></rect>
+<text x="912" y="160" class="small">1768</text>
+<text x="20" y="198">exact_0.5 — Raw phenotype</text>
+<rect x="300.00" y="181" width="296.77" height="22" fill="#b2182b"><title>resistant: 92 / 186</title></rect>
+<rect x="596.77" y="181" width="138.71" height="22" fill="#fdae61"><title>intermediate: 43 / 186</title></rect>
+<rect x="735.48" y="181" width="106.45" height="22" fill="#1a9850"><title>susceptible: 33 / 186</title></rect>
+<rect x="841.94" y="181" width="58.06" height="22" fill="#bdbdbd"><title>other/missing: 18 / 186</title></rect>
+<text x="912" y="198" class="small">186</text>
+<text x="20" y="236">exact_0.5 — Updated EUCAST</text>
+<rect x="300.00" y="219" width="600.00" height="22" fill="#fdae61"><title>intermediate: 186 / 186</title></rect>
+<text x="912" y="236" class="small">186</text>
+<text x="20" y="274">le_1 — Raw phenotype</text>
+<rect x="300.00" y="257" width="595.56" height="22" fill="#1a9850"><title>susceptible: 134 / 135</title></rect>
+<rect x="895.56" y="257" width="4.44" height="22" fill="#bdbdbd"><title>other/missing: 1 / 135</title></rect>
+<text x="912" y="274" class="small">135</text>
+<text x="20" y="312">le_1 — Updated EUCAST</text>
+<rect x="300.00" y="295" width="600.00" height="22" fill="#b2182b"><title>resistant: 135 / 135</title></rect>
+<text x="912" y="312" class="small">135</text>
+<text x="20" y="350">exact_1 — Raw phenotype</text>
+<rect x="300.00" y="333" width="56.09" height="22" fill="#b2182b"><title>resistant: 43 / 460</title></rect>
+<rect x="356.09" y="333" width="19.57" height="22" fill="#fdae61"><title>intermediate: 15 / 460</title></rect>
+<rect x="375.65" y="333" width="182.61" height="22" fill="#1a9850"><title>susceptible: 140 / 460</title></rect>
+<rect x="558.26" y="333" width="341.74" height="22" fill="#bdbdbd"><title>other/missing: 262 / 460</title></rect>
+<text x="912" y="350" class="small">460</text>
+<text x="20" y="388">exact_1 — Updated EUCAST</text>
+<rect x="300.00" y="371" width="600.00" height="22" fill="#b2182b"><title>resistant: 460 / 460</title></rect>
+<text x="912" y="388" class="small">460</text>
+</svg>

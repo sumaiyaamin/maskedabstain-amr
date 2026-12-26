@@ -1,0 +1,17 @@
+comparison,matching_scheme,matching_fields,n_common_groups,n_le_0.5_observations_in_common_groups,n_exact_0.5_observations_in_common_groups,n_le_0.5_observations_without_matched_stratum,n_exact_0.5_observations_without_matched_stratum,n_left_only_groups,n_right_only_groups,n_rows_excluded_for_missing_match_metadata,mean_group_difference_updated_eucast_resistant_rate_right_minus_left,groups_with_comparable_updated_eucast_rates,interpretation,n_le_1_observations_in_common_groups,n_exact_1_observations_in_common_groups,n_le_1_observations_without_matched_stratum,n_exact_1_observations_without_matched_stratum
+le_0.5_vs_exact_0.5,ast_standard_and_method,ast_standard|laboratory_typing_method,2,1615.0,132.0,0.0,11.0,0,1,196,-1.0,2,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,standard_method_platform,ast_standard|laboratory_typing_method|platform,1,2.0,30.0,1596.0,101.0,2,4,225,-1.0,1,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,standard_method_platform_database,ast_standard|laboratory_typing_method|platform|database,1,2.0,30.0,1596.0,101.0,2,5,225,-1.0,1,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,platform_only,platform,2,155.0,150.0,1596.0,0.0,2,0,53,-1.0,2,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,database_only,database,3,1620.0,145.0,148.0,41.0,1,5,0,-1.0,3,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,publication_only,AMR_associated_publications,0,0.0,0.0,165.0,58.0,2,11,1731,,0,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,core_metadata,ast_standard|laboratory_typing_method|platform|database|AMR_associated_publications,0,0.0,0.0,0.0,30.0,0,4,1924,,0,descriptive matched-strata comparison; not causal,,,,
+le_0.5_vs_exact_0.5,core_metadata_plus_year,ast_standard|laboratory_typing_method|platform|database|AMR_associated_publications|collection_year,0,0.0,0.0,0.0,20.0,0,4,1934,,0,descriptive matched-strata comparison; not causal,,,,
+le_1_vs_exact_1,ast_standard_and_method,ast_standard|laboratory_typing_method,1,,,,,0,2,306,0.0,1,descriptive matched-strata comparison; not causal,102.0,146.0,0.0,41.0
+le_1_vs_exact_1,standard_method_platform,ast_standard|laboratory_typing_method|platform,1,,,,,0,5,319,0.0,1,descriptive matched-strata comparison; not causal,99.0,5.0,0.0,172.0
+le_1_vs_exact_1,standard_method_platform_database,ast_standard|laboratory_typing_method|platform|database,1,,,,,0,6,319,0.0,1,descriptive matched-strata comparison; not causal,99.0,3.0,0.0,174.0
+le_1_vs_exact_1,platform_only,platform,1,,,,,0,3,54,0.0,1,descriptive matched-strata comparison; not causal,100.0,21.0,0.0,420.0
+le_1_vs_exact_1,database_only,database,2,,,,,1,4,0,0.0,2,descriptive matched-strata comparison; not causal,104.0,169.0,31.0,291.0
+le_1_vs_exact_1,publication_only,AMR_associated_publications,0,,,,,0,12,304,,0,descriptive matched-strata comparison; not causal,0.0,0.0,0.0,291.0
+le_1_vs_exact_1,core_metadata,ast_standard|laboratory_typing_method|platform|database|AMR_associated_publications,0,,,,,0,3,576,,0,descriptive matched-strata comparison; not causal,0.0,0.0,0.0,19.0
+le_1_vs_exact_1,core_metadata_plus_year,ast_standard|laboratory_typing_method|platform|database|AMR_associated_publications|collection_year,0,,,,,0,3,581,,0,descriptive matched-strata comparison; not causal,0.0,0.0,0.0,14.0

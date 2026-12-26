@@ -1,0 +1,14 @@
+comparison,first_original,second_original,first_normalized,second_normalized,n_rows
+"first=Updated_phenotype_CLSI, second=Updated_phenotype_EUCAST",resistant,intermediate,resistant,intermediate,517
+"first=Updated_phenotype_CLSI, second=Updated_phenotype_EUCAST",intermediate,susceptible,intermediate,susceptible,241
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",resistant,intermediate,resistant,intermediate,34
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",intermediate,susceptible,intermediate,susceptible,11
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",resistant,susceptible,resistant,susceptible,3
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",susceptible,resistant,susceptible,resistant,2
+"first=Updated_phenotype_CLSI, second=resistance_phenotype",resistant,susceptible-dose dependent,resistant,susceptible-dose dependent,1
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",intermediate,resistant,intermediate,resistant,185
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",susceptible,intermediate,susceptible,intermediate,63
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",resistant,susceptible,resistant,susceptible,2
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",susceptible,resistant,susceptible,resistant,2
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",intermediate,susceptible,intermediate,susceptible,1
+"first=Updated_phenotype_EUCAST, second=resistance_phenotype",intermediate,susceptible-dose dependent,intermediate,susceptible-dose dependent,1

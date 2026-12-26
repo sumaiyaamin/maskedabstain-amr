@@ -1,0 +1,1290 @@
+{
+  "manifest_version": 1,
+  "generated_at_utc": "2026-12-26T20:12:25.660909+00:00",
+  "repository_relative_paths": true,
+  "manifest_self_hash": "omitted to avoid recursive self-reference",
+  "artifacts": [
+    {
+      "relative_path": "configs/study.yaml",
+      "description": "Unchanged pre-specified study configuration used to define provisional pairs",
+      "sha256": "d5c18a7781a16e428b6fcbca179f1c026a5a689eec9f04fdb341e671a506d2df",
+      "size_bytes": 1532,
+      "type": "configuration"
+    },
+    {
+      "relative_path": "docs/CENSORED_MIC_EXECUTION_LOG.md",
+      "description": "Censored-MIC investigation execution log",
+      "sha256": "a39b59f347815557d4141f75e11ca0806adef286358940069dc41b0fdd2a3c1c",
+      "size_bytes": 11440,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/CENSORED_MIC_INVESTIGATION.md",
+      "description": "Censored ciprofloxacin MIC and EUCAST phenotype investigation",
+      "sha256": "b3baef6607b21d0bca83440a4bf8f7b024b508e17c62f064f9be5d70bb797849",
+      "size_bytes": 31352,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/DATA.md",
+      "description": "Data",
+      "sha256": "444fbe85e1626b63c83c605f79dde2b0a31a9705a9d56ec76154267f437c4db6",
+      "size_bytes": 4269,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/DATA_INSPECTION_LOG.md",
+      "description": "Data inspection log",
+      "sha256": "4cd3da57a1c4faf43db7bce40766c73c1f5ff5514b74855ccc0b02e2268a603a",
+      "size_bytes": 12246,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/DECISIONS.md",
+      "description": "Decision log",
+      "sha256": "182dca4cf9bcc6eed45b0fe3e65ca8f1387809080f8a644666333457c5d6d51c",
+      "size_bytes": 17142,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/LITERATURE_VERIFICATION.md",
+      "description": "Novelty verification of the closest papers (2026-12-22)",
+      "sha256": "f9857ca42911aff8bb250e4c8334bff588b09e298de7076ee6c636d515ca5679",
+      "size_bytes": 4780,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/PAIR_FEASIBILITY_REPORT.md",
+      "description": "Pair-feasibility and data-quality report (D-005 Step 3)",
+      "sha256": "47431e8768d4e659f431fedd8f2588e19661a118dd526f8201ec067ad9b9e41f",
+      "size_bytes": 19884,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/PROTOCOL.md",
+      "description": "Protocol (draft v0.3 = v0 text + v0.2 amendments + D-007/D-008; not yet approved by supervisor)",
+      "sha256": "7f8b9ae428189770607fba7b8e419aba12f998cd0db7f04c1a46c35e2b2745fe",
+      "size_bytes": 7322,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/STAGE_1_FINAL_AUDIT.md",
+      "description": "Final Stage 1 audit with historical and corrected MIC-only findings.",
+      "sha256": "42be7c31bad66b4486de32167fe04fd48ba56c920a3f93c1e903fe6bf2083f75",
+      "size_bytes": 17177,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/STAGE_2_FEASIBILITY_PREPARATION.md",
+      "description": "Stage 2 feasibility preparation; no pair or view selection.",
+      "sha256": "28b3053540cb05668a43337c048dcdcbd14e6c1091f461841affac23c5923b45",
+      "size_bytes": 10568,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "a213116d93ce1602db11c5389def03320d266609ad27251076ab8021cb7fe174",
+      "size_bytes": 1100227,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/disagreement_by_operator.csv",
+      "description": "Generated inspection table: disagreement_by_operator.csv",
+      "sha256": "de49fc61e39e01b6af3ed16a4c05028951c07e23a92209a48088dfbb574cefd7",
+      "size_bytes": 1100,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "c3d99de09f77ec6ceab7eaee04c92c191831dc9f4f549d80a175e02de4f61473",
+      "size_bytes": 860,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/measurement_exclusion_summary.csv",
+      "description": "Generated inspection table: measurement_exclusion_summary.csv",
+      "sha256": "2e2b95f7c1642c25e5f728572ea62dd7b3ba36caca4d5d6da650828e48b6589f",
+      "size_bytes": 212,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Generated inspection figure: mic_category_raw_vs_updated_eucast.svg",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/phenotype_view_binary_counts.svg",
+      "description": "Generated inspection figure: phenotype_view_binary_counts.svg",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "55d681080dea97645530fafb1731a41cb85cd4f1a2100681036d292377de8bed",
+      "size_bytes": 51657,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/views_by_operator.csv",
+      "description": "Generated inspection table: views_by_operator.csv",
+      "sha256": "fc6e24161e1906beb76289b0d96f05b1abe5cbc6692354b079f9754845c47dca",
+      "size_bytes": 2978,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26/views_overall.csv",
+      "description": "Generated inspection table: views_overall.csv",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/biosample_overlap.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/category_counts.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "686a18ee80cb6c4b291163acda20c58044e524b141128e31ad5205e95c293fb7",
+      "size_bytes": 1242,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/classified_measurement_rows.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "a213116d93ce1602db11c5389def03320d266609ad27251076ab8021cb7fe174",
+      "size_bytes": 1100227,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/disagreement_by_mic_operator.csv",
+      "description": "Raw-versus-updated phenotype disagreement using mg/L MIC rows only.",
+      "sha256": "38461274e8850673a739644fc04dec8baa51beb9dc1c7c909ad6cd292b12d00e",
+      "size_bytes": 1368,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/disagreement_by_operator.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "c922676e1e0e877349eee43e536aff0436410d8ee6d2f50b5f14ffd3da93b27e",
+      "size_bytes": 1427,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/manifest.json",
+      "description": "Definitive unit-corrected audit provenance/checksum record.",
+      "sha256": "2443b345c81a1d96eef5a1a0165fbd670e5ae88123f0cd396760e89032bb911e",
+      "size_bytes": 871,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/matched_group_details.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/matched_group_summary.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/measurement_exclusion_summary.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "2e2b95f7c1642c25e5f728572ea62dd7b3ba36caca4d5d6da650828e48b6589f",
+      "size_bytes": 212,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/metadata_missingness.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/metadata_stratification.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "0ad8890de1bfd58a9cd0332058d22506d9e74d37197c975826580cd07755ee71",
+      "size_bytes": 13591,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/phenotype_view_binary_counts.svg",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/summary.json",
+      "description": "Definitive unit-corrected audit provenance/checksum record.",
+      "sha256": "82eb4eeefaaa6271489f20068a3f67a57e00ebde63ba672f2ff720d7cde49e90",
+      "size_bytes": 64823,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/view_biosample_detail.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/views_by_category.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/views_by_operator.csv",
+      "description": "BioSample phenotype-view operator groups based on mg/L measurements only.",
+      "sha256": "ae4dcd632baf39bad62d342374e36f681d30cd10548c7949758f6d9d724b1983",
+      "size_bytes": 3656,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/censored_mic_final_2026-12-26_mg_l_final/views_overall.csv",
+      "description": "Definitive unit-corrected real-data audit output.",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_antibiotic_name_variants.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_antibiotic_name_variants.csv",
+      "sha256": "d008707f8d34bc85564be6b78955f9ca5a4a2555f2c4d34fe739a21cb71999e5",
+      "size_bytes": 91,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_by_country.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_by_country.csv",
+      "sha256": "863bfca8f6fb09418de872a02129afa0078e31954b15d37b904113d72b0fe479",
+      "size_bytes": 1059,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_by_publication_top.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_by_publication_top.csv",
+      "sha256": "4955caf6e3c991a2b1a2d766a1d970b6b4df140544e34be0bed7a305136b5c78",
+      "size_bytes": 525,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_by_year.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_by_year.csv",
+      "sha256": "abd01fc69344cda80e722303d28c890e76caf8ace1a3942adbca9f46f2f8a8bf",
+      "size_bytes": 582,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_countries_with_any_class_rows.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_countries_with_any_class_rows.csv",
+      "sha256": "45d80c09b0d3214b8cf77da539c5af20d96e148242f2a407ccb67bf05f241213",
+      "size_bytes": 293,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_measurement_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_measurement_CLSI.csv",
+      "sha256": "f3887b38b0d49134f8ef5bc5494d441ed54aefbfa9b0f6f58781cb045b07a7a6",
+      "size_bytes": 5508,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_measurement_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_measurement_EUCAST.csv",
+      "sha256": "19d3fe2876ebc054c72aa91df05bbe39bca4c06ba2cccc487f270a0b03a00649",
+      "size_bytes": 5589,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_standard_method_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_standard_method_CLSI.csv",
+      "sha256": "7328f63c2ab7d47fbf57a5f2c7a2c20723c2f572e7cb13ae6a71a587c9c85ee8",
+      "size_bytes": 471,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_standard_method_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_standard_method_EUCAST.csv",
+      "sha256": "f5483576543a837b4ec44de9726681ef5e0fdd1d719f400af11956701a4e20f7",
+      "size_bytes": 472,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_year_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_year_CLSI.csv",
+      "sha256": "bc135169477d80eac7b76acf9041f47d72fdb723721601ed18f698ed0a2454b5",
+      "size_bytes": 471,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_year_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_disagreement_by_year_EUCAST.csv",
+      "sha256": "806ccecfb8fd82a067fc0232590aa0c2f897619176c2c0323ede933df7f7da59",
+      "size_bytes": 478,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_duplicate_biosamples.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_duplicate_biosamples.csv",
+      "sha256": "6c86f18bfc281ddf7cd25b44e66d1e320bc7ad01836b34b65a313ca566fb805a",
+      "size_bytes": 361,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_lab_method.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_lab_method.csv",
+      "sha256": "58069b6cdd3f4e16a091bc599e5b0a4e9e014dfd490bc873a9487301b065cf7a",
+      "size_bytes": 144,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_label_by_standard.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_label_by_standard.csv",
+      "sha256": "d5957eb12a37e9ea1721052a6c3117a87c93dc7419462b7ec29a0b8d8ffd9a81",
+      "size_bytes": 718,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_label_conflicts.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_label_conflicts.csv",
+      "sha256": "137cf52af8e66c8b5c87de732f38782d8b90d9d52d6a4afaa7bd53be1160da6d",
+      "size_bytes": 121,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_label_disagreement.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_label_disagreement.csv",
+      "sha256": "993c078be97d9987352e4d4911fed0b69b5f5b5441d251b09984d1403574ebf8",
+      "size_bytes": 1774,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_label_fields_crosstab.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_label_fields_crosstab.csv",
+      "sha256": "47a07d90261cde6fac1e4063277973c036b91615320049bfcfd4172a38e55b43",
+      "size_bytes": 4241,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_label_overall.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_label_overall.csv",
+      "sha256": "a0ee98e5fcb89c46721d21a7978a5cf71e7d3b2d61acb55d581a6ab6ef24e7de",
+      "size_bytes": 244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_missingness.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_missingness.csv",
+      "sha256": "b657c664e37a8703ad9174466cc53402a44a5b7c46a6c897fef3dd051aa62d11",
+      "size_bytes": 669,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_pair_filter_reconciliation.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_pair_filter_reconciliation.csv",
+      "sha256": "c70d63199492525637206c9ca3a41f54d22a9593e3030be06095b28c0469d5e7",
+      "size_bytes": 227,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_raw_assembly_label_counts_by_standard.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_raw_assembly_label_counts_by_standard.csv",
+      "sha256": "7ca514939b03c5dad2629c12bf8077075d2a9d5e4f0c3b7eefc38a74824c5cdc",
+      "size_bytes": 180,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_raw_value_inventory.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_raw_value_inventory.csv",
+      "sha256": "58adbf298b0e97b3e09d9379af27215947e9339d9bbea329a6be0cc997688934",
+      "size_bytes": 1278,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_species_variants.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_species_variants.csv",
+      "sha256": "e65b22f72ad17325526dc2aa7cb2d87d03d8bcfd45573b614c00a6a171867a1c",
+      "size_bytes": 159,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_totals.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_totals.csv",
+      "sha256": "ac06cab77a19165de282a2ae24e9068f6252bfe630abe18eb1652d9ab3c559a7",
+      "size_bytes": 82,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_original_strings.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_original_strings.csv",
+      "sha256": "bb2968b195f848006bdbc46c06b6907f25d1b9353500a9f763091b6c0b064bba",
+      "size_bytes": 882,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_summary.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_summary.csv",
+      "sha256": "7fcfd6012f97862a721224f03587de3bab7dcf745adae6aac5e530fbb68ec87f",
+      "size_bytes": 1126,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_views.csv",
+      "description": "Generated inspection table: inspect_2026-07_Escherichia_coli__ciprofloxacin_usability_views.csv",
+      "sha256": "c19a450c4bfed2ffbe1eee204dbfdef620945d60ebec63cd6a669e72c44ec7c9",
+      "size_bytes": 1361,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_antibiotic_name_variants.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_antibiotic_name_variants.csv",
+      "sha256": "b7ac1a032389e927154a54479802bd85101535a559574a859bdca7e228b91e85",
+      "size_bytes": 119,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_country.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_country.csv",
+      "sha256": "de79517ae35601d88ac8908d2a4758ade1a28d72e64deb0773cf1ef81ee5838b",
+      "size_bytes": 1103,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_publication_top.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_publication_top.csv",
+      "sha256": "79a622b36c8040f50b482dd1746b6ab7558c081c488358de1a95300c8c8cce5e",
+      "size_bytes": 517,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_year.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_by_year.csv",
+      "sha256": "b845af1c8bbc44996b972d03e9442eca4a0d18bf58057b13105b20f37977a883",
+      "size_bytes": 448,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_countries_with_any_class_rows.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_countries_with_any_class_rows.csv",
+      "sha256": "67a90c44a691e77962d0e519414c8bae755bcdfa04d38a1807edeaae25512a77",
+      "size_bytes": 203,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_measurement_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_measurement_CLSI.csv",
+      "sha256": "06609419b3a828e5fe04046c2ef8dadb4e4cba5e230793d43cfada327410ee47",
+      "size_bytes": 3006,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_measurement_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_measurement_EUCAST.csv",
+      "sha256": "d02468acc27e97fa922d78760e6b311512c25679bd694ed06c9dcede964e70b0",
+      "size_bytes": 3123,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_standard_method_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_standard_method_CLSI.csv",
+      "sha256": "91b621d9a9fc82c69eb85977ecc578376c95400a0880ea14bac7282a294e4dc5",
+      "size_bytes": 334,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_standard_method_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_standard_method_EUCAST.csv",
+      "sha256": "f0735cb416fc74d178332e2e9c7ae227dc303d96549f0896ea577e7db0436dbb",
+      "size_bytes": 340,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_year_CLSI.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_year_CLSI.csv",
+      "sha256": "55fb3deaef3ce635120c830087adfb531c185cd051c587f2eb055e9ae18b2fbc",
+      "size_bytes": 431,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_year_EUCAST.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_disagreement_by_year_EUCAST.csv",
+      "sha256": "65979fbf24eb8d149bc025e22172881fff0a6e872c2b659cbf308ca03219bf8e",
+      "size_bytes": 446,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_duplicate_biosamples.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_duplicate_biosamples.csv",
+      "sha256": "468214ef7d08335b0e0356f4fb56707305e8aba0d5fda28346d6aba80e982b7a",
+      "size_bytes": 356,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_lab_method.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_lab_method.csv",
+      "sha256": "65fad28878642c184e72093417111472ed13f2627994852c323e4cad0f5852bd",
+      "size_bytes": 114,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_by_standard.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_by_standard.csv",
+      "sha256": "ddc787e8e9a4d86f1fc66e09217188b07833b6ae2ad15a27444e3ba1665f6cca",
+      "size_bytes": 630,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_conflicts.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_conflicts.csv",
+      "sha256": "0308376be6eaf8e3415d69337f7e8b8ba794b1833c0c8b01fb0e2af24196ceb2",
+      "size_bytes": 119,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_disagreement.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_disagreement.csv",
+      "sha256": "c665fe2e311c63ef2973e986218543b064d603a92d2347bd8355542f07adaf14",
+      "size_bytes": 1587,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_fields_crosstab.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_fields_crosstab.csv",
+      "sha256": "d81df12090794cdc3054d4904664842a1c6efb6aede7960d3bb02fe1dc0b1d56",
+      "size_bytes": 3191,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_overall.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_label_overall.csv",
+      "sha256": "b4d1d6a216afe34ea23b9e814e79af3f5fd670149d1062180cf2a9177de85e7b",
+      "size_bytes": 262,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_missingness.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_missingness.csv",
+      "sha256": "31a024ee4b31517e6349caebeed63bcb70960cc11e91f3c076088af7c3f25924",
+      "size_bytes": 642,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_pair_filter_reconciliation.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_pair_filter_reconciliation.csv",
+      "sha256": "a411b49e4731d06c22917fa1e243ad421aec0be5b8ad68f00f9a0e59fe5b8b31",
+      "size_bytes": 223,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_raw_assembly_label_counts_by_standard.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_raw_assembly_label_counts_by_standard.csv",
+      "sha256": "555de940e03677fd0d336bd6bd8ee37b2cdbeaeef7a0971b9c317b027d40be96",
+      "size_bytes": 157,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_raw_value_inventory.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_raw_value_inventory.csv",
+      "sha256": "18f4f143c4754ebf8e6d3e6ceb504d2e6a4df48cf5129eca492ef8b4ddcf63bb",
+      "size_bytes": 1168,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_species_variants.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_species_variants.csv",
+      "sha256": "32a4455ac8f59020ca86fcfbfda9b06f0b5293975e05c2829e565b4291ba5d6a",
+      "size_bytes": 249,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_totals.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_totals.csv",
+      "sha256": "3b0e2850d7a66deafac4ca52619aefa600ef72a421fb3926e211d2ae02fd0a2c",
+      "size_bytes": 79,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_original_strings.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_original_strings.csv",
+      "sha256": "957e6b4e67f736bbce0fbe361b95e19f305e4db74268d9b146d0cf2286a26181",
+      "size_bytes": 898,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_summary.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_summary.csv",
+      "sha256": "a2ee0003fd76ef0706df5c5fcd0fe5df68b67c423cd6a8ba3302d01c1ae01e21",
+      "size_bytes": 1117,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_views.csv",
+      "description": "Generated inspection table: inspect_2026-07_Klebsiella_pneumoniae__meropenem_usability_views.csv",
+      "sha256": "e57bd572ad81ce34646e246dd3ee278a2891f146a3dee3e45060ac0ba3323d9a",
+      "size_bytes": 1720,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_manifest.json",
+      "description": "Generated provenance or summary record: inspect_2026-07_manifest.json",
+      "sha256": "77189588dd960ffe92f634630cfa394555217f911fee51c5d45926bca869831a",
+      "size_bytes": 264,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_schema.json",
+      "description": "Generated provenance or summary record: inspect_2026-07_schema.json",
+      "sha256": "668f7cfb7e5c20d4734478ac9c930b36878299c6fba0f7e3ca0545dcccc31617",
+      "size_bytes": 5158,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_summary.json",
+      "description": "Generated provenance or summary record: inspect_2026-07_summary.json",
+      "sha256": "22c5d4eb0e8d85e61708acbfb2f403663390f8d7fc403571082e827331b6ef8a",
+      "size_bytes": 14415,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "2251bb0906f058875a68bb894039f297be5216656b0af67b9daa9eaaddd52305",
+      "size_bytes": 1097649,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "e5f734cf0d383b4b5f3961dc0a7f3a40d015da56c5b9c688ebe8dc1aed5a508b",
+      "size_bytes": 775,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "274218299ff6258dadbb8ec919d387eb7b393dee5efc434652a0b55fd68db3cc",
+      "size_bytes": 1467,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "e5340339393c64f0f14117831a411b07aa5de02baca6da8016fa961d9098525f",
+      "size_bytes": 18150,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "a213116d93ce1602db11c5389def03320d266609ad27251076ab8021cb7fe174",
+      "size_bytes": 1100227,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/disagreement_by_operator.csv",
+      "description": "Generated inspection table: disagreement_by_operator.csv",
+      "sha256": "de49fc61e39e01b6af3ed16a4c05028951c07e23a92209a48088dfbb574cefd7",
+      "size_bytes": 1100,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "c204ba32369be12a3c1a4ea40362c06c6557fadc6f7452f27d92fe3e079124aa",
+      "size_bytes": 864,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/measurement_exclusion_summary.csv",
+      "description": "Generated inspection table: measurement_exclusion_summary.csv",
+      "sha256": "90d67eb937ac8d846c6dd1a0a83ea8633051a13438c31f355ab34a52d39d254d",
+      "size_bytes": 171,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Generated inspection figure: mic_category_raw_vs_updated_eucast.svg",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/phenotype_view_binary_counts.svg",
+      "description": "Generated inspection figure: phenotype_view_binary_counts.svg",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "b22f151aa64eb5734de9884ac7fb31c69cbd57b749bc5f71f596f7307acd58ed",
+      "size_bytes": 51368,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/views_by_operator.csv",
+      "description": "Generated inspection table: views_by_operator.csv",
+      "sha256": "fc6e24161e1906beb76289b0d96f05b1abe5cbc6692354b079f9754845c47dca",
+      "size_bytes": 2978,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_audit/views_overall.csv",
+      "description": "Generated inspection table: views_overall.csv",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "2251bb0906f058875a68bb894039f297be5216656b0af67b9daa9eaaddd52305",
+      "size_bytes": 1097649,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/disagreement_by_operator.csv",
+      "description": "Generated inspection table: disagreement_by_operator.csv",
+      "sha256": "de49fc61e39e01b6af3ed16a4c05028951c07e23a92209a48088dfbb574cefd7",
+      "size_bytes": 1100,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "d970a25ebb05e23c13a6aa48480cbd63472d95529eca9340c65b77d984c767c7",
+      "size_bytes": 781,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Generated inspection figure: mic_category_raw_vs_updated_eucast.svg",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/phenotype_view_binary_counts.svg",
+      "description": "Generated inspection figure: phenotype_view_binary_counts.svg",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "b53c7976f2f1340f95ce7d3063702b0ab9684f124b74e828acc38de712348812",
+      "size_bytes": 50738,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/views_by_operator.csv",
+      "description": "Generated inspection table: views_by_operator.csv",
+      "sha256": "fc6e24161e1906beb76289b0d96f05b1abe5cbc6692354b079f9754845c47dca",
+      "size_bytes": 2978,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final/views_overall.csv",
+      "description": "Generated inspection table: views_overall.csv",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "a213116d93ce1602db11c5389def03320d266609ad27251076ab8021cb7fe174",
+      "size_bytes": 1100227,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/disagreement_by_operator.csv",
+      "description": "Generated inspection table: disagreement_by_operator.csv",
+      "sha256": "de49fc61e39e01b6af3ed16a4c05028951c07e23a92209a48088dfbb574cefd7",
+      "size_bytes": 1100,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "1362e359c0e12dbbe076dea5cb5acc16fdd4a6a0a421db2f855c822879bc9e70",
+      "size_bytes": 870,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/measurement_exclusion_summary.csv",
+      "description": "Generated inspection table: measurement_exclusion_summary.csv",
+      "sha256": "2e2b95f7c1642c25e5f728572ea62dd7b3ba36caca4d5d6da650828e48b6589f",
+      "size_bytes": 212,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Generated inspection figure: mic_category_raw_vs_updated_eucast.svg",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/phenotype_view_binary_counts.svg",
+      "description": "Generated inspection figure: phenotype_view_binary_counts.svg",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "195ca32f7521403e3aebda5f40865c751b89010b9aba9931ce186eb27437b17c",
+      "size_bytes": 51667,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/views_by_operator.csv",
+      "description": "Generated inspection table: views_by_operator.csv",
+      "sha256": "fc6e24161e1906beb76289b0d96f05b1abe5cbc6692354b079f9754845c47dca",
+      "size_bytes": 2978,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_final_audit/views_overall.csv",
+      "description": "Generated inspection table: views_overall.csv",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/biosample_overlap.csv",
+      "description": "Generated inspection table: biosample_overlap.csv",
+      "sha256": "7d92d2beff44c0c8a82c10dbe56fa5119a2b10fa5713c88d5a5d00e909dc4ced",
+      "size_bytes": 226,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/category_counts.csv",
+      "description": "Generated inspection table: category_counts.csv",
+      "sha256": "d62fcd5ff8bd8afd2d6cb77c66afe9a0523d963f65bfcf2afd8fa39276fce224",
+      "size_bytes": 1014,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/classified_measurement_rows.csv",
+      "description": "Generated inspection table: classified_measurement_rows.csv",
+      "sha256": "2251bb0906f058875a68bb894039f297be5216656b0af67b9daa9eaaddd52305",
+      "size_bytes": 1097649,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/disagreement_by_operator.csv",
+      "description": "Generated inspection table: disagreement_by_operator.csv",
+      "sha256": "de49fc61e39e01b6af3ed16a4c05028951c07e23a92209a48088dfbb574cefd7",
+      "size_bytes": 1100,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/manifest.json",
+      "description": "Generated provenance or summary record: manifest.json",
+      "sha256": "fa7937010b364b157dfbbf5f858c983f3dd459feeb43b2dd643c15038d4ba121",
+      "size_bytes": 784,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/matched_group_details.csv",
+      "description": "Generated inspection table: matched_group_details.csv",
+      "sha256": "cb798e5b1c3d6c569ba320bf5d424f86964959bc58767aed4aaabd0f367ffed8",
+      "size_bytes": 3593,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/matched_group_summary.csv",
+      "description": "Generated inspection table: matched_group_summary.csv",
+      "sha256": "c42b18f758c6c441acf30a7e5059906375e45ce496a9a55311b1d0b936085ef5",
+      "size_bytes": 3402,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/metadata_missingness.csv",
+      "description": "Generated inspection table: metadata_missingness.csv",
+      "sha256": "62142a186cc55b5ab30eb9d1e23e8ca17a0acb659b105acb12ce32221a8c85d8",
+      "size_bytes": 808,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/metadata_stratification.csv",
+      "description": "Generated inspection table: metadata_stratification.csv",
+      "sha256": "28fe30e42b6df61a2136539726da65523311066bc56b6ea5d90625a73d484404",
+      "size_bytes": 12177,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/mic_category_raw_vs_updated_eucast.svg",
+      "description": "Generated inspection figure: mic_category_raw_vs_updated_eucast.svg",
+      "sha256": "14425e6f1a9bf0b28a6104c01e7a906dfc48706ff097e68749bf00378862ef12",
+      "size_bytes": 3431,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/phenotype_view_binary_counts.svg",
+      "description": "Generated inspection figure: phenotype_view_binary_counts.svg",
+      "sha256": "7384cd58a2cd6cb1579f85a5c0fd103c0242f2e0484e3e02b8c3ed1ad4e436b7",
+      "size_bytes": 3666,
+      "type": "figure"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/summary.json",
+      "description": "Generated provenance or summary record: summary.json",
+      "sha256": "b5d1a464cc94aae0743ce0b79df271e2dd4983dea62f0abd16519f29f5a46af6",
+      "size_bytes": 38260,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/view_biosample_detail.csv",
+      "description": "Generated inspection table: view_biosample_detail.csv",
+      "sha256": "f9fa7e2905b32473069838c11a5a2808d6edbec2c9d3b1877eb34ac284b0a6de",
+      "size_bytes": 482930,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/views_by_category.csv",
+      "description": "Generated inspection table: views_by_category.csv",
+      "sha256": "ae5f7fd96d06c1d353323b281839517e79f415cae8ae4836f0ee391567a7aaee",
+      "size_bytes": 1244,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/tables_censored_mic_18fb9b1_verified/views_overall.csv",
+      "description": "Generated inspection table: views_overall.csv",
+      "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
+      "size_bytes": 842,
+      "type": "table"
+    },
+    {
+      "relative_path": "scripts/01_inspect_amr_portal.py",
+      "description": "Exact-filter AMR Portal phenotype inspection script used for two-pair verification",
+      "sha256": "24a668d8a9635b8f455fd57beb1f9e6bc3eaf2963ec04c997f73178fe0d56c73",
+      "size_bytes": 32706,
+      "type": "code"
+    },
+    {
+      "relative_path": "scripts/02_inspect_censored_mic.py",
+      "description": "Ciprofloxacin-specific censored-MIC inspection and audit analysis.",
+      "sha256": "cd02de8c5c32a07353058dcec9ae3953c18335ff7edb24f756f01a4b4c333271",
+      "size_bytes": 40958,
+      "type": "code"
+    },
+    {
+      "relative_path": "tests/test_censored_mic.py",
+      "description": "Synthetic tests for MIC categories, unit-scoped comparisons, and phenotype-view summaries.",
+      "sha256": "bd6612f7d39b54cdb22554a37acb08196dd007804a4213130311c9b4613be8f9",
+      "size_bytes": 11504,
+      "type": "code"
+    },
+    {
+      "relative_path": null,
+      "description": "External user-provided AMR Portal 2026-07 phenotype parquet; not copied into or committed with the repository",
+      "sha256": "ee029e95d11985925ea31efecc18b0c1b7d02c06f01b177d8bf345454cd75d62",
+      "size_bytes": 8666443,
+      "type": "source data",
+      "availability": "external upload, not in repository"
+    }
+  ]
+}

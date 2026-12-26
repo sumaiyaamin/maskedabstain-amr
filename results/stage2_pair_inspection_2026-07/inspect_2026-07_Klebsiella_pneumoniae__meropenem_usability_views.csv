@@ -1,0 +1,18 @@
+pheno_view,status,value_normalized,n_biosamples,n_with_assembly_pair_rows,n_with_assembly_any_row_in_file,n_with_multiple_assemblies,n_assembly_in_only_some_pair_rows,n_with_extra_original_spellings,n_view_rows
+A_resistance_phenotype_CLSI_rows,consistent,susceptible,1738,1522.0,1522.0,0.0,0.0,0.0,1738.0
+A_resistance_phenotype_CLSI_rows,consistent,resistant,870,709.0,709.0,0.0,0.0,0.0,870.0
+A_resistance_phenotype_CLSI_rows,consistent,intermediate,63,52.0,52.0,0.0,0.0,0.0,63.0
+B_resistance_phenotype_EUCAST_rows,conflicting,intermediate|susceptible,1,1.0,1.0,0.0,0.0,0.0,2.0
+B_resistance_phenotype_EUCAST_rows,consistent,susceptible,829,739.0,739.0,0.0,0.0,0.0,830.0
+B_resistance_phenotype_EUCAST_rows,consistent,resistant,419,330.0,330.0,0.0,0.0,0.0,421.0
+B_resistance_phenotype_EUCAST_rows,consistent,intermediate,98,54.0,54.0,0.0,0.0,0.0,98.0
+B_resistance_phenotype_EUCAST_rows,consistent,susceptible-dose dependent,1,1.0,1.0,0.0,0.0,0.0,1.0
+C_Updated_phenotype_CLSI,conflicting,resistant|susceptible,1,1.0,1.0,0.0,0.0,0.0,3.0
+C_Updated_phenotype_CLSI,consistent,susceptible,3345,3197.0,3197.0,0.0,0.0,0.0,3348.0
+C_Updated_phenotype_CLSI,consistent,resistant,2665,2107.0,2107.0,0.0,0.0,0.0,2675.0
+C_Updated_phenotype_CLSI,consistent,intermediate,242,225.0,225.0,0.0,0.0,0.0,242.0
+D_Updated_phenotype_EUCAST,conflicting,intermediate|resistant,3,3.0,3.0,0.0,0.0,0.0,7.0
+D_Updated_phenotype_EUCAST,conflicting,resistant|susceptible,1,1.0,1.0,0.0,0.0,0.0,3.0
+D_Updated_phenotype_EUCAST,consistent,susceptible,3587,3422.0,3422.0,0.0,0.0,0.0,3590.0
+D_Updated_phenotype_EUCAST,consistent,resistant,2150,1619.0,1619.0,0.0,0.0,0.0,2155.0
+D_Updated_phenotype_EUCAST,consistent,intermediate,513,486.0,486.0,0.0,0.0,0.0,515.0

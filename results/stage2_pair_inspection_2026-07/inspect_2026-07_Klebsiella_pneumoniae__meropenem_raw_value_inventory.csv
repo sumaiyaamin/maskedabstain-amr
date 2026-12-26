@@ -1,0 +1,21 @@
+field,value_original,length_original,value_normalized,n_rows,n_biosamples
+Updated_phenotype_CLSI,susceptible,11,susceptible,3349,3346
+Updated_phenotype_CLSI,resistant,9,resistant,2677,2666
+Updated_phenotype_CLSI,<NULL>,,(NULL),1805,1805
+Updated_phenotype_CLSI,intermediate,12,intermediate,242,242
+Updated_phenotype_EUCAST,susceptible,11,susceptible,3591,3588
+Updated_phenotype_EUCAST,resistant,9,resistant,2161,2154
+Updated_phenotype_EUCAST,<NULL>,,(NULL),1803,1803
+Updated_phenotype_EUCAST,intermediate,12,intermediate,518,516
+ast_standard,<NULL>,,(NULL),4050,4043
+ast_standard,CLSI,4,clsi,2671,2671
+ast_standard,EUCAST,6,eucast,1352,1348
+laboratory_typing_method,broth dilution,14,broth dilution,6781,6778
+laboratory_typing_method,<NULL>,,(NULL),948,948
+laboratory_typing_method,E-test,6,e-test,199,199
+laboratory_typing_method,disk diffusion,14,disk diffusion,145,145
+resistance_phenotype,susceptible,11,susceptible,3050,3048
+resistance_phenotype,<NULL>,,(NULL),3021,3020
+resistance_phenotype,resistant,9,resistant,1826,1821
+resistance_phenotype,intermediate,12,intermediate,175,175
+resistance_phenotype,susceptible-dose dependent,26,susceptible-dose dependent,1,1

@@ -1,0 +1,5 @@
+reason,n_observations,n_distinct_biosamples,n_rows_missing_biosample_id
+missing_measurement,6285,6285,0
+missing_units,82,82,0
+non_mg_l_units,836,836,0
+valid_mg_l_observation_outside_four_categories,10527,10524,0

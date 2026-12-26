@@ -1,0 +1,5 @@
+view,label_field,n_view_observations,n_view_biosamples,n_labelled_biosamples,n_conflicting_biosamples,n_consistent_biosamples,n_binary_eligible_biosamples,n_resistant_biosamples,n_resistant_assembly_listed_biosamples,n_intermediate_biosamples,n_intermediate_assembly_listed_biosamples,n_susceptible_biosamples,n_susceptible_assembly_listed_biosamples,n_binary_assembly_listed_biosamples
+A_resistance_phenotype_CLSI_rows,resistance_phenotype,4522,4521,4521,0,4521,4364,987,891,140,127,3377,3202,4093
+B_resistance_phenotype_EUCAST_rows,resistance_phenotype,4884,4883,4883,0,4883,4793,1441,581,90,20,3352,725,1306
+C_Updated_phenotype_CLSI,Updated_phenotype_CLSI,20279,20232,12005,0,12005,11734,4133,3189,271,170,7601,6603,9792
+D_Updated_phenotype_EUCAST,Updated_phenotype_EUCAST,20279,20232,13908,0,13908,13656,6036,5054,252,162,7620,6611,11665

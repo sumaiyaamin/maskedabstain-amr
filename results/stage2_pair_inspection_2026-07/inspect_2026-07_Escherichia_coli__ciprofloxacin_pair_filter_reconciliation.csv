@@ -1,0 +1,4 @@
+filter,n_rows,n_biosamples
+exact species + exact antibiotic (USED for every table),20279,20232
+exact species + antibiotic LIKE (diagnostic only),20279,20232
+species LIKE epithet + exact antibiotic (diagnostic only),22144,22070

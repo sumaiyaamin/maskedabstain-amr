@@ -1,0 +1,10 @@
+ast_standard_original,method_original,n_compared,n_disagree,pct_disagree
+CLSI,broth dilution,2275,220.0,9.67
+<NULL>,broth dilution,455,14.0,3.08
+EUCAST,broth dilution,301,3.0,1.0
+EUCAST,<NULL>,118,2.0,1.69
+CLSI,<NULL>,55,11.0,20.0
+EUCAST,E-test,24,1.0,4.17
+CLSI,disk diffusion,10,1.0,10.0
+<NULL>,E-test,7,1.0,14.29
+<NULL>,<NULL>,4,1.0,25.0

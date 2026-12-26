@@ -1,0 +1,12 @@
+resistance_phenotype_original,resistance_phenotype_normalized,ast_standard_original,ast_standard_normalized,n_rows,n_biosamples
+<NULL>,(NULL),<NULL>,(NULL),3021,3020
+susceptible,susceptible,CLSI,clsi,1738,1738
+resistant,resistant,CLSI,clsi,870,870
+susceptible,susceptible,EUCAST,eucast,831,830
+resistant,resistant,<NULL>,(NULL),535,535
+susceptible,susceptible,<NULL>,(NULL),481,481
+resistant,resistant,EUCAST,eucast,421,419
+intermediate,intermediate,EUCAST,eucast,99,99
+intermediate,intermediate,CLSI,clsi,63,63
+intermediate,intermediate,<NULL>,(NULL),13,13
+susceptible-dose dependent,susceptible-dose dependent,EUCAST,eucast,1,1

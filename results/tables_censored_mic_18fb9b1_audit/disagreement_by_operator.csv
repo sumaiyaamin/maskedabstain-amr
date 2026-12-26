@@ -1,0 +1,5 @@
+operator_group,n_observations,n_distinct_biosamples,n_rows_missing_biosample_id,n_assembly_listed_biosamples,raw_resistant,raw_intermediate,raw_susceptible,raw_other,raw_missing,updated_clsi_resistant,updated_clsi_intermediate,updated_clsi_susceptible,updated_clsi_other,updated_clsi_missing,updated_eucast_resistant,updated_eucast_intermediate,updated_eucast_susceptible,updated_eucast_other,updated_eucast_missing,raw_vs_updated_clsi_compared,raw_vs_updated_clsi_disagreements,raw_vs_updated_clsi_disagreement_rate,raw_vs_updated_eucast_compared,raw_vs_updated_eucast_disagreements,raw_vs_updated_eucast_disagreement_rate
+all_rows,20279,20232,0,12803,3289,262,13158,17,3553,4136,271,7602,0,8270,6039,252,7621,0,6367,8605,612,0.071121,10359,2356,0.227435
+exact_operator,2398,2391,0,1676,623,174,671,17,913,1222,270,899,0,7,1222,251,918,0,7,1478,608,0.411367,1478,598,0.404601
+censored_operator,11596,11595,0,10177,1477,0,7479,0,2640,2914,1,6703,0,1978,4817,1,6703,0,75,7127,4,0.000561,8881,1758,0.197951
+other_or_missing_operator,6285,6285,0,986,1189,88,5008,0,0,0,0,0,0,6285,0,0,0,0,6285,0,0,,0,0,

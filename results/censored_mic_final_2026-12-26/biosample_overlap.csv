@@ -1,0 +1,7 @@
+category_a,category_b,n_biosamples_a,n_biosamples_b,n_biosamples_in_both
+le_0.5,exact_0.5,1768,186,0
+le_0.5,le_1,1768,135,0
+le_0.5,exact_1,1768,460,0
+exact_0.5,le_1,186,135,0
+exact_0.5,exact_1,186,460,0
+le_1,exact_1,135,460,0
