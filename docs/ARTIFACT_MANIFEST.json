@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T20:12:25.660909+00:00",
+  "generated_at_utc": "2026-12-26T20:30:49+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
@@ -79,6 +79,13 @@
       "description": "Stage 2 feasibility preparation; no pair or view selection.",
       "sha256": "28b3053540cb05668a43337c048dcdcbd14e6c1091f461841affac23c5923b45",
       "size_bytes": 10568,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md",
+      "description": "Stage 2 final candidate feasibility assessment; no pair or view selected.",
+      "sha256": "1d04e13486b34d9f15219bf7cd533788ed2d4e6ff01a72646c299a4b654932a2",
+      "size_bytes": 24723,
       "type": "documentation"
     },
     {
