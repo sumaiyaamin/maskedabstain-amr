@@ -166,6 +166,8 @@ def test_retryable_http_error_retries_then_reports_http_error():
 
     assert result["outcome"] == "http_error"
     assert len(calls) == 4
+    assert len(attempts) == 4
+    assert [row["retry_number"] for row in attempts] == [1, 2, 1, 2]
 
 
 def test_estimate_only_does_not_retrieve(tmp_path):

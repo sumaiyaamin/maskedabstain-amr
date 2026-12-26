@@ -7,9 +7,11 @@ import gzip
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import socket
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -120,10 +122,26 @@ def atomic_retain_fasta(retain_dir, accession, fasta):
     retain_dir = pathlib.Path(retain_dir)
     retain_dir.mkdir(parents=True, exist_ok=True)
     destination = retain_dir / f"{accession}.fasta.gz"
-    temporary = destination.with_suffix(destination.suffix + ".tmp")
-    with gzip.open(temporary, "wb", compresslevel=6) as stream:
-        stream.write(fasta)
-    temporary.replace(destination)
+    if destination.exists():
+        raise FileExistsError(f"refusing to overwrite existing FASTA: {destination}")
+    with tempfile.NamedTemporaryFile(
+        dir=retain_dir,
+        prefix=f".{accession}.",
+        suffix=".tmp",
+        delete=False,
+    ) as temporary_stream:
+        temporary = pathlib.Path(temporary_stream.name)
+    try:
+        with temporary.open("wb") as raw_stream:
+            with gzip.GzipFile(fileobj=raw_stream, mode="wb", compresslevel=6) as stream:
+                stream.write(fasta)
+            raw_stream.flush()
+            os.fsync(raw_stream.fileno())
+        if destination.exists():
+            raise FileExistsError(f"refusing to overwrite existing FASTA: {destination}")
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
     return sha256_file(destination)
 
 
@@ -148,7 +166,8 @@ def load_existing_attempts(output_dir):
 
 
 def retrieve_one(probe, accession, retry_count, backoff_seconds, throttle_seconds,
-                 timeout_seconds, retain_dir, opener=None, sleep_fn=time.sleep):
+                 timeout_seconds, retain_dir, opener=None, sleep_fn=time.sleep,
+                 on_attempt=None):
     opener = opener or urllib.request.urlopen
     accession_attempts = []
     for endpoint_name, url_template in ENDPOINTS:
@@ -170,12 +189,30 @@ def retrieve_one(probe, accession, retry_count, backoff_seconds, throttle_second
             "gc_percent": "",
             "outcome": "dns_unavailable" if dns_status != "resolved" else "",
             "error": dns_error,
+            "retry_number": 0,
         }
         if dns_status != "resolved":
             accession_attempts.append(attempt)
+            if on_attempt:
+                on_attempt(attempt.copy())
             continue
 
         for attempt_number in range(1, retry_count + 1):
+            attempt = {
+                **attempt,
+                "http_status": "",
+                "downloaded_bytes": 0,
+                "payload_sha256": "",
+                "fasta_sha256": "",
+                "fasta_parse_result": "not_attempted",
+                "contigs": "",
+                "total_bases": "",
+                "n50": "",
+                "gc_percent": "",
+                "outcome": "",
+                "error": "",
+                "retry_number": attempt_number,
+            }
             if throttle_seconds > 0:
                 sleep_fn(throttle_seconds)
             request = urllib.request.Request(
@@ -222,13 +259,15 @@ def retrieve_one(probe, accession, retry_count, backoff_seconds, throttle_second
                 attempt["error"] = str(error)
                 retryable = True
 
+            accession_attempts.append(attempt.copy())
+            if on_attempt:
+                on_attempt(attempt.copy())
             if attempt["outcome"] == "retrieved":
                 break
             if not retryable or attempt_number >= retry_count:
                 break
             sleep_fn(retry_delay(attempt_number, backoff_seconds))
 
-        accession_attempts.append(attempt.copy())
         if attempt["outcome"] == "retrieved":
             break
 
@@ -429,7 +468,7 @@ def main(argv=None):
             "accession", "source_endpoint", "request_url", "dns_result",
             "http_status", "downloaded_bytes", "payload_sha256",
             "fasta_sha256", "fasta_parse_result", "contigs", "total_bases",
-            "n50", "gc_percent", "outcome", "error",
+            "n50", "gc_percent", "outcome", "error", "retry_number",
         ],
         attempt_rows,
     )

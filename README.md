@@ -137,9 +137,8 @@ PYTHONPATH=src python scripts/04_candidate_a_genome_readiness.py \
 
 ### Candidate A controlled retrieval
 
-The 4,093 unique Candidate A assemblies can be retrieved one batch at a time
-with `scripts/05_retrieve_candidate_a_batches.py`. The first controlled
-25-accession batch is complete; see
+The 4,093 unique Candidate A assemblies are listed in the canonical accession
+manifest. The controlled 25-accession Batch 1 is complete; see
 `results/candidate_a_retrieval/batch-01/`. Its logs reconcile exactly to the
 first 25 accessions in the Candidate A manifest:
 
@@ -165,13 +164,70 @@ assemblies. See `results/candidate_a_retrieval_preflight.json`. This is not a
 storage reservation because draft FASTA/gzip sizes and failure payloads remain
 unknown.
 
-Batch 2 of 25 is justified as the next controlled step: Batch 1 had no logged
-failures and its measured retained footprint was about 38.9 MB. This does not
-justify a larger batch or reserve storage for the remaining accessions.
-Before starting, check that Colab Drive has room for at least another observed
-Batch 1 footprint plus working headroom. The 12-accession payload extrapolation
-and Batch 1 retained-FASTA sizes are different quantities and must not be
-treated as a guarantee for all 4,093 genomes.
+Batch 1's zero logged failures and 38.9 MB retained footprint support
+continuing retrieval, but do not guarantee storage needs for all accessions.
+The bulk runner uses operational chunks of 100 and enforces a Drive-space
+preflight before each chunk. The 12-accession payload extrapolation and
+Batch 1 retained-FASTA sizes are different quantities and must not be treated
+as a full-run storage guarantee.
+
+### Automated remaining-accession retrieval in Colab
+
+The bulk runner processes all 4,068 accessions after the accepted Batch 1 in
+deterministic chunks of 100 (41 chunks). It reads the canonical accession list
+and the committed Batch 1 manifest/results/inventory, verifies the 25 existing
+Batch 1 FASTAs at their original Drive path, excludes those accessions, and
+never writes into the Batch 1 directory. It checks mounted-Drive available
+space before each chunk against twice the largest Batch 1 retained FASTA size
+per pending accession; it stops before retrieval if space cannot be read or
+does not meet that estimate.
+
+In a fresh Colab runtime, mount Drive and clone the latest `main`:
+
+```python
+from google.colab import drive
+drive.mount("/content/drive")
+```
+
+```bash
+%cd /content
+!git clone --depth 1 --branch main https://github.com/sumaiyaamin/maskedabstain-amr.git
+%cd /content/maskedabstain-amr
+!git rev-parse HEAD
+```
+
+Confirm the accepted Batch 1 FASTAs already exist at
+`/content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01`.
+Then run this one command to start or resume the full remaining retrieval:
+
+```bash
+!python scripts/07_retrieve_candidate_a_remaining.py \
+  --accessions-file results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
+  --baseline-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01 \
+  --drive-root /content/drive/MyDrive/maskedabstain-amr \
+  --chunk-size 100 \
+  --retry-count 5 \
+  --backoff-seconds 1 \
+  --throttle-seconds 1 \
+  --timeout-seconds 30 \
+  --safety-factor 2
+```
+
+Rerun that exact command after a Colab disconnect; there is no separate resume
+flag. Logs and manifests persist under
+`candidate_a_retrieval/remaining-chunk-100/`; newly retrieved FASTAs persist
+under `candidate_a_fastas/remaining/`. Per-accession results and endpoint
+attempts are checkpointed during each chunk. Verified successful files are
+skipped, valid files left behind by an interruption are recovered without a
+download, and an existing invalid file is preserved and reported as a failure.
+Transient network/timeout/HTTP 429/5xx failures are retried with backoff and
+remain visible in the status and attempt logs. A storage-blocked run exits
+before starting that chunk; rerun after freeing or adding Drive space.
+
+The run performs retrieval-integrity checks only: gzip decoding, FASTA header
+and nonempty-sequence parsing, file byte size, and SHA-256. It does not perform
+genome QC, taxonomic verification, AST-genome linkage, isolate deduplication,
+or lineage validation. The stored FASTAs and logs remain outside Git.
 
 To reproduce the evidence reconciliation locally (after transferring the
 four small Batch 1 records and preserving the retained FASTAs outside Git):
@@ -192,28 +248,13 @@ inventory size/SHA-256, and FASTA parsing against the recorded uncompressed
 FASTA checksums. Without that option, the audit verifies the inventory and
 accession-level logs only.
 
-For the next batch, keep the same controlled batch size and separate output
-directories:
-
-```bash
-python scripts/05_retrieve_candidate_a_batches.py \
-  --accessions-file results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
-  --accession-column assembly_accession \
-  --batch-size 25 \
-  --batch-index 2 \
-  --retry-count 5 \
-  --backoff-seconds 1 \
-  --throttle-seconds 1 \
-  --timeout-seconds 30 \
-  --resume \
-  --retain-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-02 \
-  --output-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_retrieval/batch-02
-```
-
-See `docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md`. Raw FASTA files remain outside
-Git. Retrieval and parsing do not establish genome QC, AST-genome linkage,
-isolate usability, deduplication, or lineage feasibility. Model development
-remains gated on those checks and outstanding scientific approvals.
+The older single-batch helper remains available, but use the automated runner
+above for the remaining accessions. See
+`docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md` for recovery and log details. Raw
+FASTA files remain outside Git. Retrieval and parsing do not establish genome
+QC, AST-genome linkage, isolate usability, deduplication, or lineage
+feasibility. Model development remains gated on those checks and outstanding
+scientific approvals.
 
 ### Stage 2: fixed 12-accession retrieval probe
 

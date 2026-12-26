@@ -82,48 +82,78 @@ If the retained FASTAs are accessible, add
 file against its inventory size and SHA-256, validates gzip and FASTA parsing,
 and checks the decompressed FASTA checksum against the accession log.
 
-Batch 2 remains 25 accessions. The zero logged failures and approximately
-38.9 MB measured retained Batch 1 footprint support another same-sized
-controlled batch, but not a larger batch or a full-run storage guarantee.
-Before starting, confirm at least the observed Batch 1 footprint plus working
-headroom is available in Drive. Use a new output and retention directory:
+## Automated remaining-accession retrieval
+
+The bulk runner processes the 4,068 accessions after Batch 1 in deterministic
+chunks of 100 (41 chunks). It reads the canonical manifest and accepted
+Batch 1 records, verifies the existing 25 FASTAs in place, and excludes those
+accessions from all new requests. It does not move or write into the Batch 1
+directory.
+
+In a fresh Colab runtime, mount Drive and clone current `main`:
 
 ```bash
-python scripts/05_retrieve_candidate_a_batches.py \
+%cd /content
+!git clone --depth 1 --branch main https://github.com/sumaiyaamin/maskedabstain-amr.git
+%cd /content/maskedabstain-amr
+!git rev-parse HEAD
+```
+
+Confirm the accepted Batch 1 files remain under
+`/content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01`. Run the
+following single command to start the entire remaining retrieval:
+
+```bash
+!python scripts/07_retrieve_candidate_a_remaining.py \
   --accessions-file results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
-  --accession-column assembly_accession \
-  --batch-size 25 \
-  --batch-index 2 \
+  --baseline-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01 \
+  --drive-root /content/drive/MyDrive/maskedabstain-amr \
+  --chunk-size 100 \
   --retry-count 5 \
   --backoff-seconds 1 \
   --throttle-seconds 1 \
   --timeout-seconds 30 \
-  --resume \
-  --retain-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-02 \
-  --output-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_retrieval/batch-02
+  --safety-factor 2
 ```
 
-The script:
+Run the same command again in a new Colab session to resume; no flag is
+required. The canonical accessions are sliced in their existing order after
+removing the 25 Batch 1 accessions, then partitioned into chunks of 100.
+Storage is checked before every chunk using mounted-Drive available bytes and
+a conservative estimate of twice the largest Batch 1 compressed FASTA size
+per pending accession. If Drive space cannot be read or is insufficient, the
+run records the stop reason and exits without starting that chunk.
 
-- validates accession format;
-- retries retryable HTTP 429/5xx and network/timeout failures;
-- uses exponential backoff;
-- throttles endpoint requests;
-- falls back from NCBI Datasets v2 to ENA;
-- writes accession and endpoint CSV logs;
-- writes a run manifest;
-- atomically replaces a retained `.fasta.gz` file;
-- does not overwrite a previously retrieved accession in resume mode.
+Persistent chunk manifests and per-accession status/endpoint-attempt logs are
+written under
+`candidate_a_retrieval/remaining-chunk-100/chunk-NNN/`. FASTA files are stored
+under `candidate_a_fastas/remaining/chunk-NNN/`. Each request attempt and
+accession result is checkpointed atomically to Drive. Transient HTTP 429/5xx
+and network/timeout failures use retries with exponential backoff and remain
+visible for a later retry. Progress output reports chunk successes/failures/
+skips, transfer bytes, and estimated remaining storage.
 
-## Resume
+Before a network request, the runner verifies the prior status and retained
+file. Verified successes are skipped. A valid FASTA file left by interruption
+before its status record is recovered without redownloading. Existing invalid
+files are preserved, flagged as failures, and never replaced automatically.
+Failures keep the final run status partial/nonzero rather than being silently
+omitted.
 
-The retriever atomically writes each FASTA, but writes CSV logs only after the
-whole batch loop. If a runtime is interrupted mid-batch, successful files
-created before interruption may not have corresponding log rows; the next run
-can retrieve and atomically replace those files. After a completed run,
-successful accessions already recorded in `accession_results.csv` are skipped
-in resume mode; failed accessions remain retriable. Preserve existing logs
-and use the same batch output directory when resuming that batch.
+Integrity validation means gzip decoding, valid FASTA headers, nonempty
+sequence records, retained file size and SHA-256, and a checksum of the
+decompressed FASTA. These checks are explicitly separate from genome QC,
+taxonomic verification, AST-genome linkage, isolate deduplication, and lineage
+validation. None of those scientific gates is performed by this runner.
+
+## Legacy single-batch retriever resume behavior
+
+This section describes `scripts/05_retrieve_candidate_a_batches.py`; use the
+bulk runner above for the remaining accessions. The legacy script atomically
+writes each FASTA but writes CSV logs only after the whole batch loop. If
+interrupted mid-batch, successful files may lack log rows and a later run may
+need to recover them. Completed successes in its `accession_results.csv` are
+skipped in resume mode.
 
 ## Estimate and batch planning
 
@@ -145,11 +175,11 @@ For each batch, calculate:
 - class counts from phenotype manifest;
 - actual storage margin.
 
-Set a later batch size from measured median/p95 payload and available Drive
-capacity. Batch 1 supports repeating the 25-accession size for Batch 2, but
-does not support a larger batch. Do not extrapolate the 12-accession pilot or
-Batch 1 as a guaranteed 4,093-genome storage estimate. No larger batch should
-run until its failure and storage implications are recorded.
+The 100-accession operational chunk size is bounded by the per-chunk Drive
+space preflight; it is not a scientific usability decision. Do not extrapolate
+the 12-accession pilot or Batch 1 as a guaranteed 4,093-genome storage
+estimate. Adjust the chunk size only through the runner's `--chunk-size`
+option, and retain the storage gate.
 
 ## Required handoff
 
