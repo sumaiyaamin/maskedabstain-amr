@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T21:01:22+00:00",
+  "generated_at_utc": "2026-12-26T21:06:10+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
     {
       "relative_path": "README.md",
-      "description": "Repository status and Candidate A audit/reproducibility instructions",
-      "sha256": "354f614a4d14c280d7ac6daf4f7ed2c016ae5413116f9aa3675a632e72b5edf1",
-      "size_bytes": 10274,
+      "description": "Repository status and environment-specific 12-accession probe reconciliation",
+      "sha256": "64eead1cb56d9d87df5ad5f759af66a6ec2ae4929b7d1376709e84310f980ebf",
+      "size_bytes": 10693,
       "type": "documentation"
     },
     {
@@ -20,9 +20,9 @@
     },
     {
       "relative_path": "docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md",
-      "description": "Candidate A genome readiness, linkage, probe, QC and blocker audit",
-      "sha256": "d51ae59775f3a90f52bd99d6fe4c5e9e439f993472e73a1e18d3819f16d24ba9",
-      "size_bytes": 9612,
+      "description": "Candidate A genome readiness with separate workspace and Colab retrieval evidence",
+      "sha256": "03d280efee811ccbce4a6859a3b7265ecae3413f3f99bd851bcc55bcb7af312e",
+      "size_bytes": 11088,
       "type": "documentation"
     },
     {
@@ -97,9 +97,9 @@
     },
     {
       "relative_path": "docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md",
-      "description": "Stage 2 final candidate feasibility assessment, including workspace probe evidence; no pair or view selected.",
-      "sha256": "5bc1730333cf20d028c88638513f9f457df089bafb0766692d885cf3283fb9ce",
-      "size_bytes": 25976,
+      "description": "Stage 2 candidate assessment with separate workspace-DNS and Colab retrieval evidence",
+      "sha256": "4e159722749d2127fc874934f8693089928773ab68b83b3a9d44c41d236ff1df",
+      "size_bytes": 26267,
       "type": "documentation"
     },
     {

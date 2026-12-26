@@ -89,6 +89,19 @@ records are reconciled.
 
 ## 4. 12-genome probe overlap
 
+Two environment-specific observations must remain separate:
+
+- **Workspace result:** the Copilot workspace DNS-preflight failed for both
+  NCBI Datasets and ENA. Zero genomes were downloaded.
+- **External Colab report:** a separate Colab run was reported to retrieve
+  12/12 accessions and parse all as valid FASTA. The payloads and provenance
+  records are not present in this checkout, so this is not an independently
+  verified repository artifact.
+
+The 12/12 Colab result establishes preliminary retrieval feasibility only.
+It does not establish QC status, assembly quality, taxonomic consistency,
+or AST-genome isolate linkage.
+
 The workspace 12-accession probe was a DNS-only failure:
 
 - 12/12 accessions: `dns_unavailable`
@@ -108,9 +121,9 @@ Three of the 12 accessions overlap assembly-linked Candidate A:
 | SAMN26308665 | susceptible | GCA_023869885.1 |
 
 The overlap establishes only that these accessions are present in the
-Candidate A assembly manifest. It does not establish retrieval,
-FASTA validity, QC, or AST-genome linkage. No 12 retrieved FASTA files are
-persisted in this repository.
+Candidate A assembly manifest. It does not establish workspace retrieval,
+workspace FASTA validity, QC, or AST-genome linkage. No 12 retrieved FASTA
+files or Colab provenance records are persisted in this repository.
 
 The candidate script can export the complete 4,093-accession unique
 assembly list. The existing `scripts/03_probe_assembly_retrieval.py`
@@ -179,8 +192,25 @@ References:
 
 The complete candidate accession list is reproducibly available:
 4,093 unique assembly accessions. The workspace environment did not
-demonstrate technical availability of any endpoint, and no separate Colab
-run is documented with successful Candidate A retrieval.
+demonstrate technical availability of any endpoint. The separate Colab
+12/12 report is retained as external evidence, but no Colab provenance
+records or payload checksums are currently available to the repository.
+Therefore, full Candidate A retrieval remains unverified here.
+
+When Colab artifacts are available, the minimum handoff needed for this
+audit is:
+
+- `accession_results.csv` and `endpoint_attempts.csv` for the 12-accession
+  run;
+- `run_manifest.json` with repository commit, script hash, endpoint results
+  and execution timestamp;
+- downloaded-byte counts, payload SHA-256 and parsed-FASTA SHA-256 for each
+  accession;
+- FASTA parse status and basic contig/length/N50/GC statistics;
+- confirmation that no FASTA payload or genome QC files are being committed.
+
+Raw FASTA payloads should remain outside Git; only the small, machine-readable
+records and checksums need to be committed after human verification.
 
 Full retrieval is technically possible only as a future controlled operation,
 not as a verified result. The remaining evidence package is:

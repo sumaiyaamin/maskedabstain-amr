@@ -238,12 +238,16 @@ Supporting records are
 `endpoint_attempts.csv`, and `run_manifest.json`.
 
 This workspace could not resolve `colab.research.google.com` either, and no
-authenticated Colab runtime was available to this session. This does **not**
-establish that a separate user-launched Colab runtime will fail: its DNS and
-HTTP access remain untested. Exact instructions for running the fixed
-12-accession probe and handing its files back are in `README.md`. No genome
-bytes were downloaded, no QC was performed, and no QC threshold was applied
-or invented. Retrieval availability remains unknown for all 12 accessions.
+authenticated Colab runtime was available to this session. Separately, a
+Colab execution was reported to retrieve 12/12 accessions and parse all as
+valid FASTA. That result is historical/external evidence: the FASTA payloads,
+download checksums, run manifest and parse records are not present in this
+checkout, so it cannot yet be independently reproduced here. It is not a
+conflict with the workspace DNS result; network and runtime environments
+differ. The Colab result does not perform QC or establish AST-genome linkage.
+Exact instructions for rerunning or handing back the fixed 12-accession probe
+are in `README.md`. No workspace genome bytes were downloaded, no workspace
+QC was performed, and no QC threshold was applied or invented.
 
 ## 7. Isolate duplication, BioSample mapping, and phenotype linkage
 
