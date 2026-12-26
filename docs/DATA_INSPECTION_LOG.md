@@ -91,3 +91,9 @@ Corrected `usability_summary` (assembly-listed = upper bound, not verified genom
 | C Updated_phenotype_CLSI | 6,253 | 1 | 242 | 6,010 (2,665 / 3,345) | 5,304 (2,107 / 3,197) |
 | D Updated_phenotype_EUCAST | 6,254 | 4 | 513 | 5,737 (2,150 / 3,587) | 5,041 (1,619 / 3,422) |
 The D-008 count flags are True in all four views on these assembly-listed counts. That is not a feasibility decision (lineages not evaluated, label field open, assembly listing unverified). These are descriptive counts only: no label was selected, no deduplication or filtering of study data was done.
+
+## G. Censored-MIC inspection (script written, NOT yet run on real data)
+
+`scripts/02_inspect_censored_mic.py` and `tests/test_censored_mic.py` (branch `review/censored-mic-inspection`) were written to investigate the EUCAST-updated E. coli ciprofloxacin disagreements at `<=0.5` and `<=1` mg/L. Inspection only: no label selection, relabelling, filtering or deduplication; `configs/study.yaml` unchanged.
+
+Status: syntax-checked and pandas-replicated by me; the DuckDB SQL has NOT been executed anywhere (the synthetic test is skipped in my sandbox where duckdb is missing). Real-data findings: none yet. Which EUCAST edition and capped-MIC handling the portal used is UNVERIFIED (the portal states only "latest CLSI and EUCAST breakpoint values through the AMR R package (v3.0.0)").
