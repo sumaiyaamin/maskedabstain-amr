@@ -237,17 +237,15 @@ Supporting records are
 `results/stage2_assembly_probe_2026-12-26_workspace/accession_results.csv`,
 `endpoint_attempts.csv`, and `run_manifest.json`.
 
-This workspace could not resolve `colab.research.google.com` either, and no
-authenticated Colab runtime was available to this session. Separately, a
-Colab execution was reported to retrieve 12/12 accessions and parse all as
-valid FASTA. That result is historical/external evidence: the FASTA payloads,
-download checksums, run manifest and parse records are not present in this
-checkout, so it cannot yet be independently reproduced here. It is not a
-conflict with the workspace DNS result; network and runtime environments
-differ. The Colab result does not perform QC or establish AST-genome linkage.
-Exact instructions for rerunning or handing back the fixed 12-accession probe
-are in `README.md`. No workspace genome bytes were downloaded, no workspace
-QC was performed, and no QC threshold was applied or invented.
+The Copilot workspace could not resolve NCBI or ENA and no workspace genome
+bytes were downloaded. The attached Colab artifact is a separate execution:
+12/12 accessions resolved, all 12 HTTP responses were 200, 19,235,302 bytes
+were downloaded, and all 12 parsed as valid FASTA. NCBI Datasets v2 was used
+for all 12 attempts. Supporting records are
+`results/stage2_assembly_probe_2026-12-26_colab/`. The FASTA payloads are not
+committed. This is retrieval evidence only: no QC or AST-genome linkage was
+performed. The archive SHA-256 is
+`0cccbda6afd2b567c93daa82f40e2e0f88d99859f9dd94d9280ebf8e927118ad`.
 
 ## 7. Isolate duplication, BioSample mapping, and phenotype linkage
 

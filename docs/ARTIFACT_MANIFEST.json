@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T21:06:10+00:00",
+  "generated_at_utc": "2026-12-26T21:13:18+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
     {
       "relative_path": "README.md",
-      "description": "Repository status and environment-specific 12-accession probe reconciliation",
-      "sha256": "64eead1cb56d9d87df5ad5f759af66a6ec2ae4929b7d1376709e84310f980ebf",
-      "size_bytes": 10693,
+      "description": "Repository status and verified Colab 12-accession retrieval evidence",
+      "sha256": "9d83a817241621c2e83194c3fad8133dbec9fa7cf9806e5ebbafb30ebd669faa",
+      "size_bytes": 10756,
       "type": "documentation"
     },
     {
@@ -20,9 +20,9 @@
     },
     {
       "relative_path": "docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md",
-      "description": "Candidate A genome readiness with separate workspace and Colab retrieval evidence",
-      "sha256": "03d280efee811ccbce4a6859a3b7265ecae3413f3f99bd851bcc55bcb7af312e",
-      "size_bytes": 11088,
+      "description": "Candidate A readiness audit with 12-accession Colab retrieval evidence",
+      "sha256": "05168a4254c4c0819eb79259ef7375879215f3aa53f7d5612ba8bede0a2b9d11",
+      "size_bytes": 11813,
       "type": "documentation"
     },
     {
@@ -97,9 +97,9 @@
     },
     {
       "relative_path": "docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md",
-      "description": "Stage 2 candidate assessment with separate workspace-DNS and Colab retrieval evidence",
-      "sha256": "4e159722749d2127fc874934f8693089928773ab68b83b3a9d44c41d236ff1df",
-      "size_bytes": 26267,
+      "description": "Stage 2 candidate assessment with workspace-DNS and verified Colab retrieval evidence",
+      "sha256": "90f429a98114bdf35bf012f5664ff8330a1af3f701ff09459b68419e22fd855d",
+      "size_bytes": 26054,
       "type": "documentation"
     },
     {
@@ -139,9 +139,9 @@
     },
     {
       "relative_path": "results/candidate_a_genome_readiness/summary.json",
-      "description": "Machine-readable Candidate A genome-readiness summary",
-      "sha256": "9f504a5f6d0786230564e904c6d28d19b3d892842488b965b8d5e806878a14ad",
-      "size_bytes": 2506,
+      "description": "Machine-readable Candidate A counts and 12-probe status",
+      "sha256": "3b3408d9c7859f071f516f53bf1a5e7e57f82a6a60f9bf512baa561619956dd9",
+      "size_bytes": 2854,
       "type": "log"
     },
     {
@@ -388,6 +388,27 @@
       "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
       "size_bytes": 842,
       "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_colab/accession_results.csv",
+      "description": "Verified Colab 12-accession retrieval and FASTA parsing results",
+      "sha256": "06d7e081638482cc6a56b4d9f2d00c772581a6e40e78dbc6f4da923e5b993d48",
+      "size_bytes": 3451,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_colab/endpoint_attempts.csv",
+      "description": "Verified Colab 12 endpoint attempts",
+      "sha256": "3bd69abf35cfe4a466f3fa7d4ad2490d5d946153e68cb97834abe6adbff19a9f",
+      "size_bytes": 4118,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_colab/run_manifest.json",
+      "description": "Verified Colab probe provenance and 12/12 retrieval manifest",
+      "sha256": "9e5e548e475b5b970cdc351b360b054a2e4dca26071973b7685189668c6261be",
+      "size_bytes": 1093,
+      "type": "log"
     },
     {
       "relative_path": "results/stage2_assembly_probe_2026-12-26_workspace/accession_results.csv",
@@ -1364,9 +1385,9 @@
     },
     {
       "relative_path": "scripts/04_candidate_a_genome_readiness.py",
-      "description": "Reproducible exact-filter Candidate A linkage and accession audit",
-      "sha256": "3fe7141292649775ac014dbc6e53f5cee8921f297d36a02bcba29801d3e4bf14",
-      "size_bytes": 15116,
+      "description": "Reproducible exact-filter Candidate A audit with optional Colab 12-probe summary",
+      "sha256": "fc10691d6e963246723c4c2fbb67f78e7bdda790c5de88742845611e6eafe4cd",
+      "size_bytes": 16402,
       "type": "code"
     },
     {

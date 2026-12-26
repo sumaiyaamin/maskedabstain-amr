@@ -93,10 +93,11 @@ Two environment-specific observations must remain separate:
 
 - **Workspace result:** the Copilot workspace DNS-preflight failed for both
   NCBI Datasets and ENA. Zero genomes were downloaded.
-- **External Colab report:** a separate Colab run was reported to retrieve
-  12/12 accessions and parse all as valid FASTA. The payloads and provenance
-  records are not present in this checkout, so this is not an independently
-  verified repository artifact.
+- **Verified Colab artifact:** the attached Colab archive records 12/12
+  accessions retrieved with HTTP 200 and all 12 parsed as valid FASTA.
+  The provenance and accession tables are preserved in
+  `results/stage2_assembly_probe_2026-12-26_colab/`; the FASTA payloads are
+  not committed.
 
 The 12/12 Colab result establishes preliminary retrieval feasibility only.
 It does not establish QC status, assembly quality, taxonomic consistency,
@@ -112,6 +113,26 @@ The workspace 12-accession probe was a DNS-only failure:
 - no FASTA parsing
 - no QC
 
+The attached Colab archive is independently verifiable:
+
+- 12/12 accession rows retrieved
+- 12/12 endpoint rows attempted through NCBI Datasets v2
+- 12/12 HTTP status 200
+- 19,235,302 downloaded bytes in total
+- 12/12 valid FASTA parses
+- 12 unique payload SHA-256 values
+- 12 unique parsed-FASTA SHA-256 values
+- archive SHA-256:
+  `0cccbda6afd2b567c93daa82f40e2e0f88d99859f9dd94d9280ebf8e927118ad`
+- run manifest commit:
+  `1943c8b2da5ffea81459810dcf3178ab2c977bf4`
+- run manifest `qc_performed`: false
+
+The accession-level payload and FASTA hashes are in
+`results/stage2_assembly_probe_2026-12-26_colab/accession_results.csv`.
+The three Candidate A overlaps are verified against
+`results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv`.
+
 Three of the 12 accessions overlap assembly-linked Candidate A:
 
 | BioSample | Phenotype | Assembly |
@@ -120,10 +141,10 @@ Three of the 12 accessions overlap assembly-linked Candidate A:
 | SAMN26305165 | susceptible | GCA_023882925.1 |
 | SAMN26308665 | susceptible | GCA_023869885.1 |
 
-The overlap establishes only that these accessions are present in the
-Candidate A assembly manifest. It does not establish workspace retrieval,
-workspace FASTA validity, QC, or AST-genome linkage. No 12 retrieved FASTA
-files or Colab provenance records are persisted in this repository.
+The overlap establishes that these three accessions are present in the
+Candidate A assembly manifest and were retrieved in the Colab run. It does
+not establish FASTA taxonomic consistency, genome QC, or AST-genome linkage.
+No FASTA payload files are persisted in this repository.
 
 The candidate script can export the complete 4,093-accession unique
 assembly list. The existing `scripts/03_probe_assembly_retrieval.py`
@@ -192,10 +213,9 @@ References:
 
 The complete candidate accession list is reproducibly available:
 4,093 unique assembly accessions. The workspace environment did not
-demonstrate technical availability of any endpoint. The separate Colab
-12/12 report is retained as external evidence, but no Colab provenance
-records or payload checksums are currently available to the repository.
-Therefore, full Candidate A retrieval remains unverified here.
+demonstrate technical availability of any endpoint. The attached Colab
+archive now provides independently checkable 12/12 retrieval evidence, but
+only for the 12-sample set. Full Candidate A retrieval remains unverified.
 
 When Colab artifacts are available, the minimum handoff needed for this
 audit is:

@@ -26,14 +26,13 @@ distance-based abstention will outperform it. The VME budget is provisional (`do
   descriptively. See `docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md`.
   Candidate A now has a separate genome-readiness audit; see
   `docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md`.
-- **Genome probe:** the environment-specific results are not contradictory.
+- **Genome probe:** the environment-specific results are complementary.
   The Copilot workspace probe could not resolve NCBI Datasets or ENA and
-  downloaded zero genomes. A separate Colab execution was reported to retrieve
-  and parse 12/12 sampled accessions, but those Colab FASTA payloads and
-  provenance records are not present in this checkout. The Colab result
-  establishes preliminary network/retrieval evidence only; it does not perform
-  QC or validate AST-genome linkage. It must be handed back and independently
-  verified before being used beyond that scope.
+  downloaded zero genomes. The attached Colab artifact independently records
+  12/12 sampled accessions retrieved with HTTP 200, valid FASTA parsing and
+  payload/FASTA SHA-256 values. The corresponding FASTA payloads are not
+  persisted here. This result establishes preliminary network/retrieval
+  evidence only; it does not perform QC or validate AST-genome linkage.
 - **Open blockers:** D-010 label choice and historical inference provenance,
   genome retrieval and approved QC, AST-genome linkage and isolate
   deduplication, and lineage counts/held-out class support. The EUCAST
@@ -106,9 +105,11 @@ See `docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md` and
 
 The three Candidate A accessions in the documented 12-probe sample are
 listed in `candidate_a_12_probe_overlap.csv`. The workspace probe produced
-no FASTA files and no QC results. The reported Colab 12/12 success is
-environment-specific evidence, not a checked-in artifact and not a QC result.
-The complete 4,093-accession list is
+no FASTA files and no QC results. The Colab archive independently records
+12/12 retrievals, HTTP 200, 19,235,302 downloaded bytes, 12 valid parsed
+FASTAs and 12 unique payload/FASTA hashes. Its FASTA payloads are not
+persisted and no QC or AST-genome linkage was performed. The complete
+4,093-accession list is
 available for future controlled retrieval, but full retrieval has not been
 attempted and no genome/QC/lineage gate is closed.
 

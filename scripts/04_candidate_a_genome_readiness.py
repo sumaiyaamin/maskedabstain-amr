@@ -10,6 +10,9 @@ import duckdb
 import pandas as pd
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 PROBE_ACCESSIONS = {
     "GCA_003075555.1",
     "GCA_023869885.1",
@@ -327,6 +330,31 @@ def main():
     summary["source_parquet"] = str(parquet)
     summary["source_sha256"] = sha256(parquet)
     summary["source_size_bytes"] = parquet.stat().st_size
+    colab_probe_dir = ROOT / "results/stage2_assembly_probe_2026-12-26_colab"
+    colab_manifest_path = colab_probe_dir / "run_manifest.json"
+    colab_accessions_path = colab_probe_dir / "accession_results.csv"
+    if colab_manifest_path.is_file() and colab_accessions_path.is_file():
+        colab_manifest = json.loads(colab_manifest_path.read_text())
+        colab_rows = pd.read_csv(colab_accessions_path)
+        summary["colab_12_probe_status"] = colab_manifest.get("status")
+        summary["colab_12_probe_retrieved_accessions"] = int(
+            colab_manifest.get("retrieved_accessions", 0)
+        )
+        summary["colab_12_probe_http_200"] = int(
+            (colab_rows["http_status"] == 200).sum()
+        )
+        summary["colab_12_probe_valid_fasta"] = int(
+            (colab_rows["fasta_parse_result"] == "valid").sum()
+        )
+        summary["colab_12_probe_downloaded_bytes"] = int(
+            colab_rows["downloaded_bytes"].fillna(0).sum()
+        )
+        summary["colab_12_probe_qc_performed"] = bool(
+            colab_manifest.get("qc_performed", False)
+        )
+        summary["colab_12_probe_archive_sha256"] = (
+            "0cccbda6afd2b567c93daa82f40e2e0f88d99859f9dd94d9280ebf8e927118ad"
+        )
     summary["outputs"] = {
         "biosample_manifest": "candidate_a_biosample_manifest.csv",
         "unique_assembly_manifest": "candidate_a_unique_assemblies.csv",
