@@ -1,0 +1,16 @@
+{
+  "accession_count": 4093,
+  "batch_count": 164,
+  "batch_size": 25,
+  "pilot_storage": {
+    "candidate_accession_count": 4093,
+    "extrapolated_candidate_payload_bytes_mean": 6560840924,
+    "extrapolation_basis": "mean downloaded payload bytes from successful pilot accessions",
+    "limitation": "Draft genome size variability and retained-FASTA format are not known; this is not a storage-reserved estimate.",
+    "pilot_accessions": 12,
+    "pilot_download_bytes": 19235302,
+    "pilot_max_download_bytes": 1766860,
+    "pilot_mean_download_bytes": 1602941.83,
+    "pilot_min_download_bytes": 1451635
+  }
+}

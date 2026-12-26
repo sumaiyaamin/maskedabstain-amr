@@ -135,6 +135,39 @@ PYTHONPATH=src python scripts/04_candidate_a_genome_readiness.py \
   --out results/candidate_a_genome_readiness
 ```
 
+### Candidate A controlled retrieval
+
+The 4,093 unique Candidate A assemblies can be retrieved one batch at a time
+with `scripts/05_retrieve_candidate_a_batches.py`. The first controlled pilot
+should be 25 accessions; the attached 12-accession Colab result is not enough
+to set a storage reservation or QC threshold. Use:
+
+The no-network preflight records 164 batches of 25 and mean-payload
+extrapolation of 6,560,840,924 bytes (about 6.11 GiB) for all 4,093 listed
+assemblies. See `results/candidate_a_retrieval_preflight.json`. This is not a
+storage reservation because draft FASTA/gzip sizes and failure payloads remain
+unknown.
+
+```bash
+python scripts/05_retrieve_candidate_a_batches.py \
+  --accessions-file results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
+  --accession-column assembly_accession \
+  --batch-size 25 \
+  --batch-index 1 \
+  --retry-count 5 \
+  --backoff-seconds 1 \
+  --throttle-seconds 1 \
+  --timeout-seconds 30 \
+  --resume \
+  --retain-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01 \
+  --output-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_retrieval/batch-01
+```
+
+See `docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md`. Raw FASTA files remain outside
+Git. The next stage is not model development: it is measured retrieval,
+FASTA validation, human-approved QC, AST-genome linkage, isolate
+deduplication, and lineage feasibility.
+
 ### Stage 2: fixed 12-accession retrieval probe
 
 The probe is limited in code to the 12 unique accessions listed in the Stage 2

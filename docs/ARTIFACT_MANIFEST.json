@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T21:13:18+00:00",
+  "generated_at_utc": "2026-12-26T21:18:49+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
     {
       "relative_path": "README.md",
-      "description": "Repository status and verified Colab 12-accession retrieval evidence",
-      "sha256": "9d83a817241621c2e83194c3fad8133dbec9fa7cf9806e5ebbafb30ebd669faa",
-      "size_bytes": 10756,
+      "description": "Repository status and controlled Candidate A retrieval workflow",
+      "sha256": "b0d6b76f19204a38a07322c0f0cf9c6b5345bc9dd82297ba023006c5bc5a1275",
+      "size_bytes": 12170,
       "type": "documentation"
     },
     {
@@ -23,6 +23,13 @@
       "description": "Candidate A readiness audit with 12-accession Colab retrieval evidence",
       "sha256": "05168a4254c4c0819eb79259ef7375879215f3aa53f7d5612ba8bede0a2b9d11",
       "size_bytes": 11813,
+      "type": "documentation"
+    },
+    {
+      "relative_path": "docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md",
+      "description": "Controlled Candidate A Colab batch retrieval, resume, storage and QC-preflight instructions",
+      "sha256": "5edf1bed16ea2b6b5a3c9f9cfa614da60ed0ddf802a61d1b9c78ed7f5f617853",
+      "size_bytes": 3809,
       "type": "documentation"
     },
     {
@@ -142,6 +149,13 @@
       "description": "Machine-readable Candidate A counts and 12-probe status",
       "sha256": "3b3408d9c7859f071f516f53bf1a5e7e57f82a6a60f9bf512baa561619956dd9",
       "size_bytes": 2854,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval_preflight.json",
+      "description": "No-network 25-accession batch and 12-pilot storage extrapolation preflight",
+      "sha256": "89e5b7e614398a6394ad74d20d8730fb0daf64a36e2b966446f468e84b27f610",
+      "size_bytes": 616,
       "type": "log"
     },
     {
@@ -1391,10 +1405,24 @@
       "type": "code"
     },
     {
+      "relative_path": "scripts/05_retrieve_candidate_a_batches.py",
+      "description": "Accession-list-driven controlled Candidate A batch retrieval workflow",
+      "sha256": "d19f21ddc3ee67753f6594d76e91d79439535539748fced680c44cc3b08a47fe",
+      "size_bytes": 17929,
+      "type": "code"
+    },
+    {
       "relative_path": "tests/test_assembly_retrieval_probe.py",
       "description": "Synthetic tests for retrieval behavior, DNS failure logging, endpoint fallback, and FASTA parsing.",
       "sha256": "8773f671dcaa46db76a81a7d4fefc5eb565da54bb7cd4db6af01444ec928e424",
       "size_bytes": 5542,
+      "type": "code"
+    },
+    {
+      "relative_path": "tests/test_candidate_a_batch_retrieval.py",
+      "description": "Synthetic batch selection, retry, retention, checksum and estimate tests",
+      "sha256": "f5626e47b778beec9f35fbae1e75946f0058c5cc438b16aab9a2b9837e911091",
+      "size_bytes": 5451,
       "type": "code"
     },
     {
