@@ -1,0 +1,41 @@
+{
+  "created_at_utc": "2026-12-26T20:39:09.253101+00:00",
+  "endpoint_dns": {
+    "ENA Browser API": {
+      "error": "[Errno -5] No address associated with hostname",
+      "result": "dns_error"
+    },
+    "NCBI Datasets v2": {
+      "error": "[Errno -5] No address associated with hostname",
+      "result": "dns_error"
+    }
+  },
+  "maximum_response_bytes_per_accession": 104857600,
+  "output_files": [
+    "accession_results.csv",
+    "endpoint_attempts.csv"
+  ],
+  "platform": "Linux-6.12.121-adc.1-x86_64-with-glibc2.39",
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "qc_performed": false,
+  "repository_commit": "ea12cfb89ebf17f3b2a36e98621526dd9c637d43",
+  "retrieved_accessions": 0,
+  "sample_accessions": [
+    "GCA_003075555.1",
+    "GCA_023869885.1",
+    "GCA_049208285.1",
+    "GCA_025831175.1",
+    "GCA_023882925.1",
+    "GCA_025528455.1",
+    "GCA_022064425.1",
+    "GCA_022067585.1",
+    "GCA_043905385.1",
+    "GCA_021918485.1",
+    "GCA_900509165.1",
+    "GCA_900515755.1"
+  ],
+  "sample_size": 12,
+  "script_sha256": "be26110bd0be0e1631a2d492912dc5f206951af62a98c5df6595818b7ead2641",
+  "status": "dns_unavailable",
+  "worktree_dirty": true
+}

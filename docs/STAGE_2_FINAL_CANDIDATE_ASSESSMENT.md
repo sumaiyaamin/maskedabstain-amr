@@ -228,13 +228,22 @@ four accessions reused across views:
 | *K. pneumoniae*–meropenem | C-R; D-R | SAMEA3729873 | GCA_900509165.1 |
 | *K. pneumoniae*–meropenem | C-S; D-S | SAMEA3538659 | GCA_900515755.1 |
 
-**Retrieval result: unavailable in this runtime.** HEAD probes to the NCBI
-Datasets download endpoint and ENA FASTA endpoint failed because DNS could not
-resolve `api.ncbi.nlm.nih.gov` or `www.ebi.ac.uk`. No assembly bytes were
-downloaded; there are no retrieval checksums, FASTA parses, assembly statistics,
-or QC-passed genomes. It is therefore not known whether 0, some, or all of the
-12 accessions can be retrieved from a network-enabled environment. No QC
-threshold has been applied or invented.
+**Retrieval result in this workspace: unavailable.** The fixed-sample
+retrieval script made one DNS preflight per host. Both `api.ncbi.nlm.nih.gov`
+and `www.ebi.ac.uk` failed to resolve, so it made no HTTP requests. The
+accession table records 12/12 DNS-unavailable, 24 endpoint-attempt rows, zero
+downloaded bytes, no payload hashes, and FASTA parsing not attempted.
+Supporting records are
+`results/stage2_assembly_probe_2026-12-26_workspace/accession_results.csv`,
+`endpoint_attempts.csv`, and `run_manifest.json`.
+
+This workspace could not resolve `colab.research.google.com` either, and no
+authenticated Colab runtime was available to this session. This does **not**
+establish that a separate user-launched Colab runtime will fail: its DNS and
+HTTP access remain untested. Exact instructions for running the fixed
+12-accession probe and handing its files back are in `README.md`. No genome
+bytes were downloaded, no QC was performed, and no QC threshold was applied
+or invented. Retrieval availability remains unknown for all 12 accessions.
 
 ## 7. Isolate duplication, BioSample mapping, and phenotype linkage
 
@@ -343,6 +352,12 @@ Stage 3 work was performed.
 
 Candidate feasibility and metadata references:
 
+- `scripts/03_probe_assembly_retrieval.py` and
+  `tests/test_assembly_retrieval_probe.py` — fixed 12-accession, standard-library
+  retrieval/FASTA probe and synthetic tests; no QC
+- `results/stage2_assembly_probe_2026-12-26_workspace/` — 12 accession-level
+  DNS results and 24 endpoint-attempt records from this workspace
+- `README.md` — exact Colab invocation and result handoff instructions
 - `docs/STAGE_1_FINAL_AUDIT.md`, `docs/CENSORED_MIC_INVESTIGATION.md`,
   `docs/STAGE_2_FEASIBILITY_PREPARATION.md`
 - `results/stage2_pair_inspection_2026-07/inspect_2026-07_*_usability_summary.csv`
@@ -360,11 +375,16 @@ The newly summarized meropenem per-view MIC exposure and all-view
 source-stratified summaries were computed directly from the checksum-verified
 external parquet using the filters and aggregation rules stated above; these
 targeted values are transcribed here and are not a new repository CSV. The
-existing full test suite covers software behavior, not the correctness of
-these real-data scientific outputs. No analysis suite or model was rerun.
+retrieval-probe tests cover synthetic network responses and FASTA parsing, not
+real assembly availability or QC. The full test suite likewise does not
+validate the scientific correctness of these real-data outputs. No analysis
+suite or model was rerun.
 
 No credit-usage meter was available in this environment. No agents were used;
-the work was limited to targeted local parquet queries and two failed
-network-resolution probes. Neither integrated secret scanning nor coordinated
-parallel validation was available; only local diff, formatting, and test
-checks can be reported for this documentation change.
+the work was limited to targeted local parquet queries, one fixed-sample
+retrieval run with DNS preflight only, and a failed attempt to open Colab from
+the workspace browser. Neither integrated secret scanning nor coordinated
+parallel validation was available. The current Python environment lacks
+`pytest`; the full test suite could not be rerun. Probe CLI help, Python
+compilation, artifact-shape checks, and diff checks were available; none
+substitutes for running the suite.

@@ -1,9 +1,16 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T20:30:49+00:00",
+  "generated_at_utc": "2026-12-26T20:43:08+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
+    {
+      "relative_path": "README.md",
+      "description": "Repository status, reproducibility instructions, and fixed-sample retrieval handoff.",
+      "sha256": "0ad6b27cf3e5ab8f7e26e77701d53a3403645284ad558b70352cb948725ca233",
+      "size_bytes": 8532,
+      "type": "documentation"
+    },
     {
       "relative_path": "configs/study.yaml",
       "description": "Unchanged pre-specified study configuration used to define provisional pairs",
@@ -83,9 +90,9 @@
     },
     {
       "relative_path": "docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md",
-      "description": "Stage 2 final candidate feasibility assessment; no pair or view selected.",
-      "sha256": "1d04e13486b34d9f15219bf7cd533788ed2d4e6ff01a72646c299a4b654932a2",
-      "size_bytes": 24723,
+      "description": "Stage 2 final candidate feasibility assessment, including workspace probe evidence; no pair or view selected.",
+      "sha256": "5bc1730333cf20d028c88638513f9f457df089bafb0766692d885cf3283fb9ce",
+      "size_bytes": 25976,
       "type": "documentation"
     },
     {
@@ -332,6 +339,27 @@
       "sha256": "fd10af2cd605dc2d940c64c52226a306c4e21fd87417defda54333688995cf08",
       "size_bytes": 842,
       "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_workspace/accession_results.csv",
+      "description": "Per-accession outcomes from the workspace DNS-only retrieval probe.",
+      "sha256": "048f567678caad3365a5dd17036e7746a095eabb42b6a9b927139dd011649246",
+      "size_bytes": 3181,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_workspace/endpoint_attempts.csv",
+      "description": "Per-accession endpoint attempts from the workspace DNS-only retrieval probe.",
+      "sha256": "e7d5ceb131fd95d562c8e60ad0233d8392a6c013341a10f7f379294e5de1b614",
+      "size_bytes": 6604,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/stage2_assembly_probe_2026-12-26_workspace/run_manifest.json",
+      "description": "Workspace probe provenance, endpoint DNS results, and execution metadata.",
+      "sha256": "152c618614f4889ed941bf72f407154a5e58b8980f1816b6ccd3e14cbbe89ef5",
+      "size_bytes": 1193,
+      "type": "log"
     },
     {
       "relative_path": "results/stage2_pair_inspection_2026-07/inspect_2026-07_Escherichia_coli__ciprofloxacin_antibiotic_name_variants.csv",
@@ -1276,6 +1304,20 @@
       "description": "Ciprofloxacin-specific censored-MIC inspection and audit analysis.",
       "sha256": "cd02de8c5c32a07353058dcec9ae3953c18335ff7edb24f756f01a4b4c333271",
       "size_bytes": 40958,
+      "type": "code"
+    },
+    {
+      "relative_path": "scripts/03_probe_assembly_retrieval.py",
+      "description": "Standard-library retrieval and FASTA probe limited to the documented 12-accession sample; no QC.",
+      "sha256": "be26110bd0be0e1631a2d492912dc5f206951af62a98c5df6595818b7ead2641",
+      "size_bytes": 19335,
+      "type": "code"
+    },
+    {
+      "relative_path": "tests/test_assembly_retrieval_probe.py",
+      "description": "Synthetic tests for retrieval behavior, DNS failure logging, endpoint fallback, and FASTA parsing.",
+      "sha256": "8773f671dcaa46db76a81a7d4fefc5eb565da54bb7cd4db6af01444ec928e424",
+      "size_bytes": 5542,
       "type": "code"
     },
     {
