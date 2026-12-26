@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T21:18:49+00:00",
+  "generated_at_utc": "2026-12-26T21:35:54Z",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
     {
       "relative_path": "README.md",
       "description": "Repository status and controlled Candidate A retrieval workflow",
-      "sha256": "b0d6b76f19204a38a07322c0f0cf9c6b5345bc9dd82297ba023006c5bc5a1275",
-      "size_bytes": 12170,
+      "sha256": "c046a0dfee86787ff828979021fe1ead9dc9c9c806fb05928d138a0aca5b9a4b",
+      "size_bytes": 14809,
       "type": "documentation"
     },
     {
@@ -28,8 +28,8 @@
     {
       "relative_path": "docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md",
       "description": "Controlled Candidate A Colab batch retrieval, resume, storage and QC-preflight instructions",
-      "sha256": "5edf1bed16ea2b6b5a3c9f9cfa614da60ed0ddf802a61d1b9c78ed7f5f617853",
-      "size_bytes": 3809,
+      "sha256": "57cc2a30513e848c297bf8d2aff4c7830a686add981438179e5fc26b2f385ba7",
+      "size_bytes": 7024,
       "type": "documentation"
     },
     {
@@ -1412,6 +1412,48 @@
       "type": "code"
     },
     {
+      "relative_path": "scripts/06_audit_candidate_a_batch.py",
+      "description": "Reconciles controlled-batch accessions, retrieval logs, and FASTA inventory; optionally validates retained gzip payloads",
+      "sha256": "0b823125d9dc8ef63a8eb806cd3aac7dd28741e39a8b182cd303b61aa63d3a7a",
+      "size_bytes": 10484,
+      "type": "code"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval/batch-01/run_manifest.json",
+      "description": "Colab Batch 1 retrieval run manifest",
+      "sha256": "7be2998afcda4b786bbcf2f077224eb8bc7df9160ab5250c56459bb824aae37e",
+      "size_bytes": 1349,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval/batch-01/accession_results.csv",
+      "description": "Colab Batch 1 accession-level retrieval results",
+      "sha256": "392c85642f1896a5a68e4cd3d35655076a0117b6270647fee5d74ca8637d47b9",
+      "size_bytes": 5927,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval/batch-01/endpoint_attempts.csv",
+      "description": "Colab Batch 1 endpoint request-attempt details",
+      "sha256": "a24983ce4819efccfb8f242f1b0c16dbeb751894d4b4e0d880d46aea2b614a33",
+      "size_bytes": 8939,
+      "type": "log"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval/batch-01/fasta_inventory.csv",
+      "description": "Colab Batch 1 retained FASTA filenames, compressed sizes, and reported SHA-256 checksums",
+      "sha256": "12c33db327dcc450cbd3af0e0eea89feefdc556ff974fc27150898b77d1488c1",
+      "size_bytes": 2502,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_retrieval/batch-01/audit_summary.json",
+      "description": "Repository-generated reconciliation of Batch 1 logs, accession list, and inventory; payload bytes unavailable for independent rehash",
+      "sha256": "a720c11bffb62f4425bb8172517e8c0a817beb2e94c15b444b0cee05fb9cf116",
+      "size_bytes": 1424,
+      "type": "log"
+    },
+    {
       "relative_path": "tests/test_assembly_retrieval_probe.py",
       "description": "Synthetic tests for retrieval behavior, DNS failure logging, endpoint fallback, and FASTA parsing.",
       "sha256": "8773f671dcaa46db76a81a7d4fefc5eb565da54bb7cd4db6af01444ec928e424",
@@ -1423,6 +1465,13 @@
       "description": "Synthetic batch selection, retry, retention, checksum and estimate tests",
       "sha256": "f5626e47b778beec9f35fbae1e75946f0058c5cc438b16aab9a2b9837e911091",
       "size_bytes": 5451,
+      "type": "code"
+    },
+    {
+      "relative_path": "tests/test_candidate_a_batch_audit.py",
+      "description": "Synthetic tests for batch reconciliation, optional payload verification, and inventory mismatches",
+      "sha256": "8945b7b576dfdebca47c9de94da62374a72969ea5cca72f0935212ca1f53f737",
+      "size_bytes": 4322,
       "type": "code"
     },
     {

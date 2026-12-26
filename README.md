@@ -138,9 +138,26 @@ PYTHONPATH=src python scripts/04_candidate_a_genome_readiness.py \
 ### Candidate A controlled retrieval
 
 The 4,093 unique Candidate A assemblies can be retrieved one batch at a time
-with `scripts/05_retrieve_candidate_a_batches.py`. The first controlled pilot
-should be 25 accessions; the attached 12-accession Colab result is not enough
-to set a storage reservation or QC threshold. Use:
+with `scripts/05_retrieve_candidate_a_batches.py`. The first controlled
+25-accession batch is complete; see
+`results/candidate_a_retrieval/batch-01/`. Its logs reconcile exactly to the
+first 25 accessions in the Candidate A manifest:
+
+- 25/25 accessions retrieved with HTTP 200 and valid logged FASTA parses;
+- 25 endpoint-attempt rows, zero failed results, and zero logged errors;
+- 37,810,774 bytes of downloaded response payloads;
+- 25 retained FASTA inventory entries totalling 38,921,337 compressed bytes
+  (1,556,853.48 bytes/file on average; range 1,453,912–1,682,774);
+- all 25 retained-file checksums are recorded and unique.
+
+Colab reported 25/25 gzip-integrity checks and valid headers/nonempty sequence
+content with zero parse errors. The transferred audit bundle contains logs and
+the filename/size/SHA-256 inventory, but not the compressed FASTA files, so
+those file bytes and checksums cannot be independently rehashed in this
+repository. The run manifest's `retried_accessions` value is the configured
+retry limit, not an observed retry count; the endpoint log has one request row
+per accession. No genome QC thresholds, AST-genome linkage, deduplication, or
+lineage analysis were performed.
 
 The no-network preflight records 164 batches of 25 and mean-payload
 extrapolation of 6,560,840,924 bytes (about 6.11 GiB) for all 4,093 listed
@@ -148,25 +165,55 @@ assemblies. See `results/candidate_a_retrieval_preflight.json`. This is not a
 storage reservation because draft FASTA/gzip sizes and failure payloads remain
 unknown.
 
+Batch 2 of 25 is justified as the next controlled step: Batch 1 had no logged
+failures and its measured retained footprint was about 38.9 MB. This does not
+justify a larger batch or reserve storage for the remaining accessions.
+Before starting, check that Colab Drive has room for at least another observed
+Batch 1 footprint plus working headroom. The 12-accession payload extrapolation
+and Batch 1 retained-FASTA sizes are different quantities and must not be
+treated as a guarantee for all 4,093 genomes.
+
+To reproduce the evidence reconciliation locally (after transferring the
+four small Batch 1 records and preserving the retained FASTAs outside Git):
+
+```bash
+python scripts/06_audit_candidate_a_batch.py \
+  --accession-list results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
+  --accession-column assembly_accession \
+  --batch-manifest results/candidate_a_retrieval/batch-01/run_manifest.json \
+  --accession-results results/candidate_a_retrieval/batch-01/accession_results.csv \
+  --endpoint-attempts results/candidate_a_retrieval/batch-01/endpoint_attempts.csv \
+  --fasta-inventory results/candidate_a_retrieval/batch-01/fasta_inventory.csv \
+  --output results/candidate_a_retrieval/batch-01/audit_summary.json
+```
+
+Pass `--retained-fasta-dir /path/to/batch-01` to verify actual gzip bytes,
+inventory size/SHA-256, and FASTA parsing against the recorded uncompressed
+FASTA checksums. Without that option, the audit verifies the inventory and
+accession-level logs only.
+
+For the next batch, keep the same controlled batch size and separate output
+directories:
+
 ```bash
 python scripts/05_retrieve_candidate_a_batches.py \
   --accessions-file results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv \
   --accession-column assembly_accession \
   --batch-size 25 \
-  --batch-index 1 \
+  --batch-index 2 \
   --retry-count 5 \
   --backoff-seconds 1 \
   --throttle-seconds 1 \
   --timeout-seconds 30 \
   --resume \
-  --retain-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-01 \
-  --output-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_retrieval/batch-01
+  --retain-fasta-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_fastas/batch-02 \
+  --output-dir /content/drive/MyDrive/maskedabstain-amr/candidate_a_retrieval/batch-02
 ```
 
 See `docs/CANDIDATE_A_RETRIEVAL_WORKFLOW.md`. Raw FASTA files remain outside
-Git. The next stage is not model development: it is measured retrieval,
-FASTA validation, human-approved QC, AST-genome linkage, isolate
-deduplication, and lineage feasibility.
+Git. Retrieval and parsing do not establish genome QC, AST-genome linkage,
+isolate usability, deduplication, or lineage feasibility. Model development
+remains gated on those checks and outstanding scientific approvals.
 
 ### Stage 2: fixed 12-accession retrieval probe
 
