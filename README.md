@@ -4,9 +4,11 @@
 combined abstention rules on a **coverage vs very-major-error (VME)** curve under **lineage-aware** evaluation, with geographic holdout
 kept as a separate, proxy analysis. This is not claimed to be the first AMR predictor with abstention (decision D-007).
 
-Status: **Stage 1 is complete; the Stage 2 final candidate assessment is
-complete, but pair/view selection is deferred. No pair or phenotype view is
-selected, and no prediction, abstention, or Stage 3 experiment has begun.**
+Status: **Stage 1 is complete. Candidate A is a provisional working target
+(E. coli–ciprofloxacin, view A/raw CLSI) pending genome linkage,
+deduplication, QC and lineage clearance. No final pair/view decision or
+D-010 change has been made; no prediction, abstention, or Stage 3 experiment
+has begun.**
 
 ## Research question (D-007)
 Does genomic distance provide additional value beyond prediction confidence in reducing very major errors (VME) under lineage-aware
@@ -21,8 +23,9 @@ distance-based abstention will outperform it. The VME budget is provisional (`do
   complete. See `docs/STAGE_1_FINAL_AUDIT.md` and
   `docs/CENSORED_MIC_INVESTIGATION.md`.
 - **Stage 2:** all eight pair/view combinations have been assessed
-  descriptively. See `docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md`; no
-  candidate is selected.
+  descriptively. See `docs/STAGE_2_FINAL_CANDIDATE_ASSESSMENT.md`.
+  Candidate A now has a separate genome-readiness audit; see
+  `docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md`.
 - **Genome probe:** the fixed 12-accession probe could not resolve either
   NCBI Datasets or ENA from this workspace. No genome bytes were downloaded.
   The independent Colab runtime has not been tested and may have different
@@ -76,6 +79,33 @@ These are research-planning thresholds, **not** universal clinical requirements 
 3. For the main experiment, fix the lineage-distance threshold before using phenotype labels to define clusters or splits (`configs/study.yaml`).
 4. Fixed seeds; the AMR Portal release used is recorded in the config.
 
+## Candidate A genome-readiness audit
+
+Candidate A is provisionally *Escherichia coli*–ciprofloxacin, view A:
+raw `resistance_phenotype` on exact CLSI-labelled rows only. It remains
+provisional and is not a genomically usable or lineage-cleared dataset.
+
+The direct audit found:
+
+- 4,364 binary-eligible BioSamples: 987 resistant / 3,377 susceptible;
+- 4,093 assembly-listed eligible BioSamples: 891 resistant / 3,202 susceptible;
+- 271 eligible BioSamples with no assembly accession;
+- 4,093 unique assembly accessions;
+- no one-BioSample-to-many or many-BioSample-to-one assembly mapping;
+- no repeated SRA-to-BioSample mapping;
+- 162 repeated pair-level isolate strings affecting 334 BioSamples;
+- 585 assembly-linked eligible BioSamples with missing/ambiguous isolate metadata.
+
+See `docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md` and
+`results/candidate_a_genome_readiness/`. The audit script is
+`scripts/04_candidate_a_genome_readiness.py`.
+
+The three Candidate A accessions in the documented 12-probe sample are
+listed in `candidate_a_12_probe_overlap.csv`. The workspace probe produced
+no FASTA files and no QC results. The complete 4,093-accession list is
+available for future controlled retrieval, but full retrieval has not been
+attempted and no genome/QC/lineage gate is closed.
+
 ## Reproducibility and next steps
 
 The completed Stage 1 procedures, dataset checksum, and test environment are
@@ -86,6 +116,16 @@ reproducible results. The command is:
 
 ```python
 !PYTHONPATH=src python -m pytest -q tests -rs
+```
+
+Candidate A manifest regeneration requires the external checksum-verified
+parquet and can be run with:
+
+```bash
+PYTHONPATH=src python scripts/04_candidate_a_genome_readiness.py \
+  --release 2026-07 \
+  --parquet /path/to/phenotype.parquet \
+  --out results/candidate_a_genome_readiness
 ```
 
 ### Stage 2: fixed 12-accession retrieval probe

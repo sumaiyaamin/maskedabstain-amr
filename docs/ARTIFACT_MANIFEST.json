@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-26T20:43:08+00:00",
+  "generated_at_utc": "2026-12-26T21:01:22+00:00",
   "repository_relative_paths": true,
   "manifest_self_hash": "omitted to avoid recursive self-reference",
   "artifacts": [
     {
       "relative_path": "README.md",
-      "description": "Repository status, reproducibility instructions, and fixed-sample retrieval handoff.",
-      "sha256": "0ad6b27cf3e5ab8f7e26e77701d53a3403645284ad558b70352cb948725ca233",
-      "size_bytes": 8532,
+      "description": "Repository status and Candidate A audit/reproducibility instructions",
+      "sha256": "354f614a4d14c280d7ac6daf4f7ed2c016ae5413116f9aa3675a632e72b5edf1",
+      "size_bytes": 10274,
       "type": "documentation"
     },
     {
@@ -17,6 +17,13 @@
       "sha256": "d5c18a7781a16e428b6fcbca179f1c026a5a689eec9f04fdb341e671a506d2df",
       "size_bytes": 1532,
       "type": "configuration"
+    },
+    {
+      "relative_path": "docs/CANDIDATE_A_GENOME_READINESS_AUDIT.md",
+      "description": "Candidate A genome readiness, linkage, probe, QC and blocker audit",
+      "sha256": "d51ae59775f3a90f52bd99d6fe4c5e9e439f993472e73a1e18d3819f16d24ba9",
+      "size_bytes": 9612,
+      "type": "documentation"
     },
     {
       "relative_path": "docs/CENSORED_MIC_EXECUTION_LOG.md",
@@ -94,6 +101,48 @@
       "sha256": "5bc1730333cf20d028c88638513f9f457df089bafb0766692d885cf3283fb9ce",
       "size_bytes": 25976,
       "type": "documentation"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/candidate_a_12_probe_overlap.csv",
+      "description": "Candidate A overlap with the 12-accession probe",
+      "sha256": "d68009fa2f31756659b32103918eaa9f21b805741fdbe4fb8aa01d28a34c6855",
+      "size_bytes": 375,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/candidate_a_all_pair_rows.csv",
+      "description": "Preserved exact-pair Candidate A source rows",
+      "sha256": "9528d41cbbb4073f683c0f4532761a8364980049201e0f796bbe9e655cfbe594",
+      "size_bytes": 4382282,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/candidate_a_biosample_manifest.csv",
+      "description": "Candidate A eligible-BioSample manifest",
+      "sha256": "b9173335390c0add845ae0fd6de1ccf495f8efedbfa84d6bf018a2c6b5044767",
+      "size_bytes": 1424968,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv",
+      "description": "Unique Candidate A assembly accession manifest",
+      "sha256": "c930ba5e4c4a48a41f89c552ea4c173c90b9a9f5c1b39786f3777e416718a15d",
+      "size_bytes": 212981,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/candidate_a_view_a_binary_rows.csv",
+      "description": "Preserved Candidate A view-A binary R/S source rows",
+      "sha256": "d35fc5e310d98e64fb5cc0ce2eed974d5c2d19d6b8fd22f08b13f97575e9391e",
+      "size_bytes": 1163253,
+      "type": "table"
+    },
+    {
+      "relative_path": "results/candidate_a_genome_readiness/summary.json",
+      "description": "Machine-readable Candidate A genome-readiness summary",
+      "sha256": "9f504a5f6d0786230564e904c6d28d19b3d892842488b965b8d5e806878a14ad",
+      "size_bytes": 2506,
+      "type": "log"
     },
     {
       "relative_path": "results/censored_mic_final_2026-12-26/biosample_overlap.csv",
@@ -1314,10 +1363,24 @@
       "type": "code"
     },
     {
+      "relative_path": "scripts/04_candidate_a_genome_readiness.py",
+      "description": "Reproducible exact-filter Candidate A linkage and accession audit",
+      "sha256": "3fe7141292649775ac014dbc6e53f5cee8921f297d36a02bcba29801d3e4bf14",
+      "size_bytes": 15116,
+      "type": "code"
+    },
+    {
       "relative_path": "tests/test_assembly_retrieval_probe.py",
       "description": "Synthetic tests for retrieval behavior, DNS failure logging, endpoint fallback, and FASTA parsing.",
       "sha256": "8773f671dcaa46db76a81a7d4fefc5eb565da54bb7cd4db6af01444ec928e424",
       "size_bytes": 5542,
+      "type": "code"
+    },
+    {
+      "relative_path": "tests/test_candidate_a_genome_readiness.py",
+      "description": "Synthetic exact-filter, label-preservation, duplicate and probe-overlap tests",
+      "sha256": "0dccfb5abdfdf69282b37dcc4c0253dc3ffd2e96d59808d121febb4ecc8455f4",
+      "size_bytes": 7224,
       "type": "code"
     },
     {
