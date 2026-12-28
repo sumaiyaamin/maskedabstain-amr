@@ -44,6 +44,15 @@ def git(*args):
         return None
 
 
+def rel(path):
+    """Repo-relative path when inside the repo; else the bare file name (no local paths)."""
+    p = Path(path).resolve()
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return p.name
+
+
 def read(path):
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
@@ -108,7 +117,7 @@ def main(argv=None):
         "git_dirty_tracked": bool(git("status", "--porcelain", "--untracked-files=no")),
         "python": platform.python_version(),
         "pandas": pd.__version__,
-        "inputs": {k: {"path": v, "sha256": sha256(Path(v))} for k, v in inputs.items()},
+        "inputs": {k: {"path": rel(v), "sha256": sha256(Path(v))} for k, v in inputs.items()},
         "outputs": {n: sha256(out / n) for n in ("integrated_candidate_a.csv", "integration_audit.json")},
         "n_rows": int(len(integrated)),
     }
