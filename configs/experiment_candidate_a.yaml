@@ -1,0 +1,21 @@
+# Coursework experiment: Candidate A = E. coli - ciprofloxacin, view A (raw CLSI-row label).
+# Raw labels are submitter-reported; breakpoint vintage unknown (disclosed limitation).
+# Separate from configs/study.yaml, which is unchanged. Choices below are implementation defaults
+# fixed BEFORE any test evaluation.
+seed: 20261230
+label: {field: label_original, positive_class: resistant, view: "A_resistance_phenotype_CLSI"}
+population: {require_assembly: true, drop_conflicting: true, keep_missing_mic_in_primary: true}
+sensitivity: {no_missing_mic: true}
+split: {fractions: [0.6, 0.2, 0.2], merge_shared_isolate_strings: true}
+lineage:
+  tool: mash   # k=21, s=10000
+  threshold_rule: "UPGMA; 95th pct of nearest-neighbour distance clipped to [0.002,0.03]; halve until largest cluster <= 30%"
+features: {min_train_count: 5}   # train-split-only prevalence filter
+models: [dummy, lr, rf, gb]
+grids: {}      # empty -> modeling.DEFAULT_GRIDS
+abstention:
+  coverage_grid: [1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5]
+  bootstrap_coverages: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
+  vme_budget_grid: [0.015, 0.03, 0.05, 0.075, 0.10]   # provisional (docs/ERROR_BUDGET.md)
+  random_draws: 200
+bootstrap_reps: 1000

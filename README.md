@@ -43,8 +43,10 @@ distance-based abstention will outperform it. The VME budget is provisional (`do
   attached yet (`amr_merged_export.csv` was not found). Audit and blockers:
   `docs/PROJECT_STATUS_AUDIT_2026-12-28.md`; label policy proposal (not approved):
   `docs/LABEL_HANDLING_POLICY_PROPOSAL.md`.
-- **Final experiment:** not started. No feature, lineage, split, model, calibration or
-  abstention code exists yet, and no pair/view is approved.
+- **Coursework pipeline (30 Dec 2026):** Candidate A view A approved as primary target by the user.
+  Code for features, Mash lineage, splits, models, calibration, abstention, bootstrap and plots is
+  implemented and tested on synthetic data only (`docs/COLAB_RUNBOOK.md`). **No real experiment has been
+  run yet; no results exist.**
 - **Open blockers:** pair/view approval and D-010; gene features; lineage clustering
   and threshold; geographic holdout is not evaluable for view A (only the USA has
   >=30 R and >=30 S); uncertainty/distance/combination definitions to be fixed.
