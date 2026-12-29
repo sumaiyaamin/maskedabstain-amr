@@ -125,7 +125,7 @@ def run_mode(mode, ids, y, X, feat_names, split, groups, D, cfg, out_dir, log=pr
     summary_rules, op_rows, rc_all = {}, [], []
     for name in [n for n in probs if n != "dummy"]:
         pv, pt = probs[name]["val_cal"], probs[name]["test_cal"]
-        uv, ut = M.confidence_uncertainty(pv), M.confidence_uncertainty(pt)
+        uv, ut = M.uncertainty_score(pv), M.uncertainty_score(pt)
         predv, predt = (pv >= 0.5).astype(int), (pt >= 0.5).astype(int)
         alpha = M.tune_alpha(y[va], predv, uv, dv) if dv is not None else 0.5
         rules = M.Rules(uv, dv, alpha)

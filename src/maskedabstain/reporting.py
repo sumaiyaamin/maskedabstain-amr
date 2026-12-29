@@ -56,10 +56,11 @@ def calibration(curves, out, bins=10):
 def risk_coverage_plot(rows_by_rule, out, ylabel="Very major error rate", key="vme", random_rows=None):
     fig, ax = plt.subplots(figsize=(5.5, 4))
     for rule, rows in rows_by_rule.items():
-        ax.plot([r["target_coverage"] for r in rows], [r[key] for r in rows], "o-", ms=3, label=rule)
+        ax.plot([r["target_coverage"] for r in rows], [r[key] for r in rows], "o-", ms=3,
+                label={"uncertainty": "uncertainty (1-max(p,1-p))"}.get(rule, rule))
     if random_rows:
         ax.plot([r["target_coverage"] for r in random_rows], [r["vme"] for r in random_rows], "k--", label="random")
-    ax.set(xlabel="Coverage", ylabel=ylabel, title="Risk-coverage (test)")
+    ax.set(xlabel="Coverage (abstain on highest uncertainty / distance first)", ylabel=ylabel, title="Risk-coverage (test)")
     ax.invert_xaxis()
     ax.legend(fontsize=7)
     _save(fig, out)

@@ -131,8 +131,8 @@ def test_cluster_bootstrap_resamples_whole_groups():
     y = rng.integers(0, 2, 120)
     p = np.clip(y * 0.6 + rng.random(120) * 0.4, 0, 1)
     g = np.repeat(np.arange(12), 10)
-    ci = M.cluster_bootstrap(y, p, {"confidence": M.confidence_uncertainty(p)}, g, [1.0, 0.8], 50, 0)
-    assert ci["auroc"]["lo"] <= ci["auroc"]["hi"] and "vme|confidence|0.8" in ci
+    ci = M.cluster_bootstrap(y, p, {"uncertainty": M.uncertainty_score(p)}, g, [1.0, 0.8], 50, 0)
+    assert ci["auroc"]["lo"] <= ci["auroc"]["hi"] and "vme|uncertainty|0.8" in ci
 
 
 # ---------- end to end on synthetic data ----------
@@ -185,7 +185,7 @@ def test_end_to_end_synthetic_run_produces_all_outputs_and_resumes(tmp_path):
     man = json.loads((out / "reproducibility_manifest.json").read_text())
     assert man["leakage"]["lineage"]["n_groups_in_multiple_splits"] == 0
     rc = pd.read_csv(out / "primary" / "lineage" / "tables" / "risk_coverage.csv")
-    assert {"confidence", "distance", "combined", "random"} <= set(rc.rule)
+    assert {"uncertainty", "distance", "combined", "random"} <= set(rc.rule)
     # lineage-label-only model is not informative on unseen lineages
     sanity = json.loads((out / "primary" / "lineage" / "tables" / "sanity_lineage_label_only.json").read_text())
     assert sanity["n_test_groups_seen_in_train"] == 0

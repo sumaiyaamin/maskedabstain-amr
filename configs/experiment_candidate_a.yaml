@@ -13,7 +13,7 @@ lineage:
 features: {min_train_count: 5}   # train-split-only prevalence filter
 models: [dummy, lr, rf, gb]
 grids: {}      # empty -> modeling.DEFAULT_GRIDS
-abstention:
+abstention:   # rules: uncertainty u=1-max(p,1-p) (higher = less confident; abstain on highest u), distance, combined
   coverage_grid: [1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5]
   bootstrap_coverages: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
   vme_budget_grid: [0.015, 0.03, 0.05, 0.075, 0.10]   # provisional (docs/ERROR_BUDGET.md)

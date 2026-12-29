@@ -124,13 +124,16 @@ class ECDF:
         return np.searchsorted(self.ref, np.asarray(x, float), side="right") / max(len(self.ref), 1)
 
 
-def confidence_uncertainty(p):
+def uncertainty_score(p):
+    """Uncertainty u = 1 - max(p, 1-p) in [0, 0.5]. HIGHER u = LOWER confidence. The confidence-based
+    abstention rule abstains on the highest-u isolates (rule name in outputs: "uncertainty")."""
     p = np.asarray(p, float)
     return 1.0 - np.maximum(p, 1 - p)
 
 
 class Rules:
-    """Abstention score builders. Higher score = abstain first. Everything is fitted on validation."""
+    """Abstention score builders. Higher score = abstain first. Rules: uncertainty (= 1 - confidence), distance
+    (nearest-neighbour Mash distance to train), combined (weighted ECDF mix of the two). Fitted on validation."""
 
     def __init__(self, u_val, d_val=None, alpha=0.5):
         self.f_u = ECDF(u_val)
@@ -138,7 +141,7 @@ class Rules:
         self.alpha = alpha
 
     def scores(self, u, d=None):
-        out = {"confidence": np.asarray(u, float)}
+        out = {"uncertainty": np.asarray(u, float)}
         if self.f_d is not None and d is not None:
             out["distance"] = np.asarray(d, float)
             out["combined"] = self.alpha * self.f_u(u) + (1 - self.alpha) * self.f_d(d)
