@@ -1,0 +1,48 @@
+{
+  "gene_table": "NOT_SUPPLIED (amr_merged_export.csv not found in repository or its history)",
+  "measurement_type_by_label": {
+    "censored|resistant": 702,
+    "censored|susceptible": 3004,
+    "exact|resistant": 147,
+    "exact|susceptible": 274,
+    "multiple_values|resistant": 1,
+    "no_measurement|resistant": 137,
+    "no_measurement|susceptible": 99
+  },
+  "measurement_type_counts": {
+    "censored": 3706,
+    "exact": 421,
+    "multiple_values": 1,
+    "no_measurement": 236
+  },
+  "missing_by_field": {
+    "collection_year": 414,
+    "country": 293,
+    "database": 2,
+    "laboratory_typing_method": 130,
+    "platform": 593,
+    "publication": 3836
+  },
+  "n_assembly_listed": 4093,
+  "n_assembly_listed_resistant": 891,
+  "n_assembly_listed_susceptible": 3202,
+  "n_biosamples_isolate_string_shared": 15,
+  "n_biosamples_with_other_rows_disagreeing_label": 6,
+  "n_duplicate_assembly_accessions_among_listed": 0,
+  "n_integrated_biosamples": 4364,
+  "n_isolate_metadata_missing": 585,
+  "n_label_not_binary": 0,
+  "n_listed_not_in_unique_assembly_manifest": 0,
+  "n_missing_assembly": 271,
+  "n_resistant": 987,
+  "n_susceptible": 3377,
+  "n_unique_assembly_manifest_non_one_to_one": 0,
+  "n_unique_assembly_manifest_not_in_integrated": 0,
+  "n_unique_biosample_ids": 4364,
+  "n_with_row_level_retrieval_evidence": 25,
+  "qc_status": "NOT_RUN (explicitly authorized no-QC-gate decision; no genome is claimed QC-passed)",
+  "reconciliation_label_mismatches": 0,
+  "reconciliation_only_in_manifest": 0,
+  "reconciliation_only_in_rederived": 0,
+  "reconciliation_rederived_view_a_n": 4364
+}

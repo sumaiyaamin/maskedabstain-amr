@@ -1,0 +1,32 @@
+{
+  "git_commit": "7e712ceb46e138f9f18c312ef244417446e11be7",
+  "git_dirty_tracked": false,
+  "inputs": {
+    "all_rows": {
+      "path": "results/candidate_a_genome_readiness/candidate_a_all_pair_rows.csv",
+      "sha256": "9528d41cbbb4073f683c0f4532761a8364980049201e0f796bbe9e655cfbe594"
+    },
+    "manifest": {
+      "path": "results/candidate_a_genome_readiness/candidate_a_biosample_manifest.csv",
+      "sha256": "b9173335390c0add845ae0fd6de1ccf495f8efedbfa84d6bf018a2c6b5044767"
+    },
+    "retrieval_results_0": {
+      "path": "results/candidate_a_retrieval/batch-01/accession_results.csv",
+      "sha256": "392c85642f1896a5a68e4cd3d35655076a0117b6270647fee5d74ca8637d47b9"
+    },
+    "unique_assemblies": {
+      "path": "results/candidate_a_genome_readiness/candidate_a_unique_assemblies.csv",
+      "sha256": "c930ba5e4c4a48a41f89c552ea4c173c90b9a9f5c1b39786f3777e416718a15d"
+    }
+  },
+  "module_sha256": "0af0d199730daa53edb52ae444d7fa390ac49a2eb6b0104d1da81df4e763b8a0",
+  "n_rows": 4364,
+  "outputs": {
+    "integrated_candidate_a.csv": "a009ed8b7a1fa10498a8fba1b60d138d3bd88100b17ef235ce93f23eca0a7a94",
+    "integration_audit.json": "4f244e3211e54bc658564539607eca04188bf2390bb9f879b061cf3b8f2412e0"
+  },
+  "pandas": "3.0.5",
+  "python": "3.13.18",
+  "script": "scripts/11_integrate_candidate_a.py",
+  "script_sha256": "8cbd56a3add66b7c908147d52a61623b5e60cd86b0efd6581b59a435bdc148bd"
+}

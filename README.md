@@ -35,11 +35,20 @@ distance-based abstention will outperform it. The VME budget is provisional (`do
   payload/FASTA SHA-256 values. The corresponding FASTA payloads are not
   persisted here. This result establishes preliminary network/retrieval
   evidence only; it does not perform QC or validate AST-genome linkage.
-- **Open blockers:** rerun checksum/gzip/FASTA integrity preflight with the
-  current code on the actual 4,093 Drive FASTAs; review
-  QC thresholds and taxonomy references; then validate AST-genome linkage,
-  isolate identity/deduplication, and lineage counts/held-out class support.
-  D-010 label choice and historical inference provenance also remain open.
+- **Integration (28-30 Dec 2026):** genome QC is no longer a gate (D-021; no genome
+  is claimed QC-passed). `scripts/11_integrate_candidate_a.py` builds a deterministic
+  BioSample-level table for Candidate A from committed artifacts: 4,364 BioSamples
+  (987 R / 3,377 S), 4,093 assembly-listed, reconciled with an independent
+  re-derivation. Outputs: `results/integration_candidate_a/`. No gene features are
+  attached yet (`amr_merged_export.csv` was not found). Audit and blockers:
+  `docs/PROJECT_STATUS_AUDIT_2026-12-28.md`; label policy proposal (not approved):
+  `docs/LABEL_HANDLING_POLICY_PROPOSAL.md`.
+- **Final experiment:** not started. No feature, lineage, split, model, calibration or
+  abstention code exists yet, and no pair/view is approved.
+- **Open blockers:** pair/view approval and D-010; gene features; lineage clustering
+  and threshold; geographic holdout is not evaluable for view A (only the USA has
+  >=30 R and >=30 S); uncertainty/distance/combination definitions to be fixed.
+  Optional: integrity preflight on the Drive FASTAs.
   The EUCAST censored-ciprofloxacin concern is unresolved, not a confirmed
   Portal bug.
 
@@ -481,3 +490,14 @@ Available compute resources are 1 CPU, 2.9 GiB RAM, no configured swap, and
 DIAMOND annotation is consistent with resource exhaustion or OOM in this
 small-memory environment. Full or smoke execution must not proceed until
 the required payloads and a micromamba/Conda environment are accessible.
+
+## Integration reproducibility (Candidate A)
+
+```bash
+PYTHONPATH=src python scripts/11_integrate_candidate_a.py --out results/integration_candidate_a_rerun
+# with a feature table, explicit key (never guessed):
+#   --gene-table <file.csv> --gene-key-column <col> --gene-key-type assembly
+PYTHONPATH=src python -m pytest -q tests/test_integration_candidate_a.py
+```
+Output is byte-identical across runs; the manifest records input hashes, script hash and git commit.
+The script stops without writing if the manifest and the independent re-derivation disagree.
